@@ -5,9 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MAISON IVOIRE — 銀座・白の彩度を編むメゾン</title>
   <meta name="description" content="MAISON IVOIRE（メゾン・イヴォワール）は東京銀座に佇むヘア中心のトータル美容メゾン。アイボリーと大理石、鋼の三段階の白で、所作と素材だけで上質を成立させる。" />
+  <meta name="theme-color" content="#f4f0e8" />
+  <link rel="canonical" href="https://design.beauty-salon-ivoire.riumu.net/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f4f0e8' d='M0 0h32v32H0z'/%3E%3Cpath fill='none' stroke='%233a3a3a' stroke-width='2' d='M16 6l10 10-10 10L6 16z'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MAISON IVOIRE — 銀座・白の彩度を編むメゾン" />
+  <meta property="og:description" content="東京銀座に佇む、ヘア中心のトータル美容メゾン。白の階調と、銀の道具と、自然光のあいだに。" />
+  <meta property="og:url" content="https://design.beauty-salon-ivoire.riumu.net/" />
+  <meta property="og:image" content="https://design.beauty-salon-ivoire.riumu.net/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="MAISON IVOIRE — 銀座のトータル美容メゾン" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+JP:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+JP:wght@400;500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -17,988 +30,821 @@
       --bg-alt:      #e8e4dc;  /* Marbre */
       --bg-paper:    #ede8de;  /* Vélin */
       --fg:          #3a3a3a;  /* Acier */
-      --fg-soft:     #6c6760;  /* Cendre */
-      --muted:       #9a948a;  /* Brume */
+      --fg-soft:     #5c5851;  /* Cendre：本文・補足 */
+      --muted:       #67625b;  /* Brume：小さな見出し・番号 */
       --line:        #c9c3b6;  /* Trait */
       --line-soft:   #ddd6c8;  /* Trait clair */
-      --accent:      #c9a999;  /* Rose */
-      --accent-deep: #a98778;
+      --accent:      #c9a999;  /* Rose：線と印だけ。文字には使わない */
+      --accent-deep: #a47a65;  /* Rose foncé：24px 以上の文字だけ */
+      --accent-ink:  #815d4b;  /* Rose encre：小さな文字と、選んだ所の枠 */
 
       /* ── Typography ────────────────────────────────── */
-      --font-serif-en: 'Cormorant Garamond', 'Times New Roman', serif;
       --font-serif-jp: 'Yu Mincho', '游明朝', 'YuMincho', 'Noto Serif JP', serif;
-      --font-sans-jp:  'Yu Gothic Medium', '游ゴシック Medium', 'Noto Sans JP', sans-serif;
-
-      --ls-display: 0.12em;
-      --ls-body:    0.04em;
-      --lh-body:    1.9;
-      --lh-display: 1.3;
+      --font-serif-en: 'Cormorant Garamond', 'Times New Roman', 'Yu Mincho', '游明朝', 'YuMincho', 'Noto Serif JP', serif;
+      --fs-body:  0.95rem;     /* 本文 */
+      --fs-note:  0.875rem;    /* 和文の小見出し・注記 */
+      --fs-label: 0.8125rem;   /* 欧文の小さな大文字 */
 
       /* ── Rhythm ────────────────────────────────────── */
-      --rhythm-section: 8rem;
-      --rhythm-block:   4rem;
-      --rhythm-line:    1.5rem;
-      --gutter:         clamp(1.5rem, 4vw, 3rem);
-      --maxw-text:      62ch;
+      --head-h:         4.25rem;
+      --rhythm-section: 5rem;
+      --gutter:         clamp(1.25rem, 4vw, 3rem);
       --maxw-page:      1180px;
+      --edge:           max(var(--gutter), calc((100% - var(--maxw-page)) / 2 + var(--gutter)));
 
       /* ── Motion ────────────────────────────────────── */
       --ease:       cubic-bezier(0.22, 0.61, 0.36, 1);
-      --dur-slow:   900ms;
-      --dur-base:   600ms;
-      --dur-quick:  300ms;
+      --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+      --settle:     cubic-bezier(0.3, 1.25, 0.5, 1);
+      --dur-slow:   900ms;     /* 頁の現れ */
+      --dur-quick:  320ms;     /* 触ったときの返事 */
 
-      --hairline:   1px solid var(--line);
+      --hairline:      1px solid var(--line);
       --hairline-soft: 1px solid var(--line-soft);
+    }
+    @media (min-width: 768px) {
+      :root { --head-h: 5.25rem; --rhythm-section: 8rem; }
     }
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--head-h) + 0.5rem);
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
-    [id] { scroll-margin-top: 5rem; }
 
     :where(html, body) {
+      word-break: normal;
       line-break: strict;
-      word-break: auto-phrase;
       overflow-wrap: break-word;
-      hanging-punctuation: allow-end;
     }
-    :where(h1, h2, h3, h4, [class*="title"], [class*="head"]) { text-wrap: balance; }
-    :where(p, li, dd) { text-wrap: pretty; }
+    :where(h1, h2, h3, h4, blockquote) { text-wrap: balance; }
+    /* 和文は、句読点と <wbr> の所でだけ折る（1 行に入らない長さのときは、途中でも折る） */
+    :where(p, li, dd) { word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty; }
+    .ph { display: inline-block; }   /* 見出し・短い文を、ここで折る */
 
     body {
       background: var(--bg);
       color: var(--fg);
       font-family: var(--font-serif-jp);
       font-weight: 400;
-      font-size: 0.95rem;
-      line-height: var(--lh-body);
-      letter-spacing: var(--ls-body);
-      overflow-x: hidden;
+      font-size: var(--fs-body);
+      line-height: 1.9;
+      letter-spacing: 0.04em;
+      font-variant-numeric: lining-nums;
     }
 
-    a { color: inherit; text-decoration: none; transition: color var(--dur-quick) var(--ease); }
-    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    a, button { -webkit-tap-highlight-color: transparent; }   /* 押した返事は :active で返す */
+    img { display: block; max-width: 100%; }
     button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    ul { list-style: none; }
 
-    /* 数値・価格 */
-    .num, .price, time, .tel, .meta-num {
+    .num, .menu-dur, .menu-price, time, .tel {
       font-family: var(--font-serif-en);
-      font-variant-numeric: tabular-nums;
-      font-feature-settings: "tnum" 1, "lnum" 1;
-      font-weight: 400;
+      font-variant-numeric: lining-nums tabular-nums;
     }
+    .num { line-height: 1; }   /* 和文と並べたとき、行の高さを変えない */
 
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 4px;
-      border-radius: 1px;
+    :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 4px; }
+
+    .skip {
+      position: fixed;
+      z-index: 60;
+      top: 0.7rem;
+      left: var(--gutter);
+      display: inline-flex;
+      align-items: center;
+      min-height: 46px;
+      padding-inline: 1.25rem;
+      background: var(--fg);
+      color: var(--bg);
+      font-size: var(--fs-note);
+      translate: 0 -5rem;
+      transition: translate 200ms var(--ease-out);
+    }
+    .skip:focus { translate: none; }
+
+    /* ───────────────────────────── BUTTON / LINK ───────────────────────────── */
+    /* 触ると、面も線も左から右へ伸びる */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding-inline: 1rem;
+      border: 1px solid var(--fg);
+      background: linear-gradient(var(--fg), var(--fg)) 0 0 / 0 100% no-repeat;
+      font-family: var(--font-serif-en);
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0.16em;
+      text-indent: 0.16em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: background-size var(--dur-quick) var(--ease-out), color 200ms var(--ease), scale 150ms var(--ease);
+    }
+    .btn:active { scale: 0.97; transition-duration: 80ms; }
+
+    .site-nav a, .site-footer a, .tel, .mail {
+      display: inline-flex;
+      align-items: center;
+      min-height: 46px;
+      background: linear-gradient(var(--accent), var(--accent)) 0 calc(50% + 0.85em) / 0 1px no-repeat;
+      transition: background-size var(--dur-quick) var(--ease-out), opacity 200ms var(--ease);
+    }
+    :is(.site-nav a, .site-footer a, .tel, .mail):active { opacity: 0.55; transition-duration: 80ms; }
+
+    @media (hover: hover) {
+      .btn:hover { background-size: 100% 100%; color: var(--bg); }
+      :is(.site-nav a, .site-footer a, .tel):hover { background-size: 100% 1px; }
+      .mail:hover { background-size: 100% 1px, 100% 1px; }
     }
 
     /* ───────────────────────────── HEADER ───────────────────────────── */
-    header.site-header {
+    .site-header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: color-mix(in srgb, var(--bg) 90%, transparent);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: var(--hairline-soft);
-      padding: 1.1rem clamp(1.2rem, 4vw, 3rem);
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
+      gap: 0.5rem;
+      height: var(--head-h);
+      padding-inline: var(--gutter);
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: var(--hairline-soft);
     }
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.7rem;
+      gap: 0.55rem;
+      min-height: 46px;
+      margin-right: auto;
       font-family: var(--font-serif-en);
-      font-weight: 400;
-      font-size: 1.05rem;
-      letter-spacing: 0.32em;
-      color: var(--fg);
+      font-size: 1rem;
+      line-height: 1;
+      letter-spacing: 0.2em;
       white-space: nowrap;
+      transition: opacity 200ms var(--ease);
     }
+    .brand:active { opacity: 0.55; transition-duration: 80ms; }
     .brand-mark {
-      display: inline-block;
-      width: 0.65rem;
-      height: 0.65rem;
+      flex: none;
+      width: 0.6rem;
+      height: 0.6rem;
       border: 1px solid var(--fg);
-      transform: rotate(45deg);
+      rotate: 45deg;
+      transition: rotate var(--dur-quick) var(--ease-out), background-color var(--dur-quick) var(--ease);
     }
-    .brand-sub {
-      display: none;
-      font-family: var(--font-serif-jp);
-      font-size: 0.7rem;
-      letter-spacing: 0.3em;
-      color: var(--muted);
-      margin-left: 0.6rem;
-      padding-left: 0.8rem;
-      border-left: var(--hairline);
+    @media (hover: hover) {
+      .brand:hover .brand-mark { rotate: 135deg; background-color: var(--accent); }
     }
-    @media (min-width: 720px) { .brand-sub { display: inline-block; } }
+    .brand-sub { display: none; }
+    .site-header .btn { padding-inline: 0.75rem; }
+    .reserve-en { display: none; }
 
-    nav.top ul {
-      list-style: none;
-      display: none;
-      gap: clamp(1.4rem, 2.6vw, 2.4rem);
-      font-family: var(--font-serif-en);
-      font-size: 0.78rem;
-      letter-spacing: 0.26em;
-      font-weight: 400;
-      color: var(--fg-soft);
-      text-transform: uppercase;
+    .site-header .menu-btn {
+      width: 46px;
+      padding: 0;
+      border-color: transparent;
     }
-    @media (min-width: 880px) { nav.top ul { display: flex; } }
-    nav.top a {
-      position: relative;
-      padding: 0.3rem 0;
-    }
-    nav.top a::after {
-      content: "";
-      position: absolute;
-      left: 0; right: 0; bottom: -2px;
-      height: 1px;
-      background: var(--accent);
-      transform: scaleX(0);
-      transform-origin: right;
-      transition: transform 0.45s var(--ease);
-    }
-    nav.top a:hover { color: var(--fg); }
-    nav.top a:hover::after { transform: scaleX(1); transform-origin: left; }
+    .menu-btn path { transform-origin: center; transition: translate var(--dur-quick) var(--ease-out), rotate var(--dur-quick) var(--ease-out); }
+    .site-nav:has(:popover-open) .menu-btn path:first-child { translate: 0 3px; rotate: 45deg; }
+    .site-nav:has(:popover-open) .menu-btn path:last-child  { translate: 0 -3px; rotate: -45deg; }
 
-    .header-reserve {
-      font-family: var(--font-serif-en);
-      font-size: 0.78rem;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
+    /* 狭い画面のメニュー：白い薄布が、帯の下から下りる */
+    #site-menu {
+      --hem: 2.5rem;
+      position: fixed;
+      inset: var(--head-h) 0 auto;
+      width: auto;
+      margin: 0;
+      padding: 0.75rem var(--gutter) 2.25rem;
+      border: 0;
+      border-bottom: var(--hairline);
       color: var(--fg);
-      padding: 0.7rem 1.3rem;
-      border: 1px solid var(--fg);
-      white-space: nowrap;
-      transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
+      background:
+        repeating-linear-gradient(90deg, var(--line) 0 5px, transparent 5px 9px) 0 calc(100% - 10px) / 100% 1px no-repeat,
+        repeating-linear-gradient(90deg, transparent 0 26px, color-mix(in srgb, var(--line) 20%, transparent) 40px, transparent 54px 72px),
+        var(--bg);
+      clip-path: inset(0 0 100% 0 round 0 0 50% 50% / 0 0 var(--hem) var(--hem));
+      transition: clip-path 220ms var(--ease), display 220ms allow-discrete, overlay 220ms allow-discrete;
     }
-    .header-reserve:hover { background: var(--fg); color: var(--bg); }
+    #site-menu:popover-open {
+      clip-path: inset(0 0 0 0 round 0 0 50% 50% / 0 0 0 0);
+      transition-duration: 350ms;
+      transition-timing-function: var(--ease-out);
+    }
+    @starting-style {
+      #site-menu:popover-open { clip-path: inset(0 0 100% 0 round 0 0 50% 50% / 0 0 var(--hem) var(--hem)); }
+    }
+    #site-menu::backdrop {
+      inset: var(--head-h) 0 0;
+      background: color-mix(in srgb, var(--bg-alt) 62%, transparent);
+      opacity: 0;
+      transition: opacity 220ms var(--ease), display 220ms allow-discrete, overlay 220ms allow-discrete;
+    }
+    #site-menu:popover-open::backdrop { opacity: 1; }
+    @starting-style {
+      #site-menu:popover-open::backdrop { opacity: 0; }
+    }
+    .site-nav a {
+      font-family: var(--font-serif-en);
+      font-weight: 500;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    #site-menu a {
+      display: flex;
+      min-height: 3.5rem;
+      font-size: 1.0625rem;
+      letter-spacing: 0.22em;
+      background-position: 0 100%;
+    }
+    #site-menu li + li { border-top: var(--hairline-soft); }
 
-    /* ───────────────────────────── HERO ───────────────────────────── */
-    .hero {
-      max-width: var(--maxw-page);
-      margin: 0 auto;
-      padding: clamp(4rem, 9vw, 8rem) clamp(1.2rem, 4vw, 3rem) clamp(4rem, 8vw, 7rem);
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: clamp(2.5rem, 5vw, 4rem);
-      align-items: end;
+    @media (max-width: 359px) {
+      .site-header { gap: 0; }
+      .brand { font-size: 0.9375rem; letter-spacing: 0.06em; }
+      p.hero-eyebrow { gap: 0.6rem; letter-spacing: 0.12em; }
+      .reserve-card a.mail { font-size: 0.95rem; }
     }
-    @media (min-width: 880px) {
-      .hero {
-        grid-template-columns: 1.05fr 0.95fr;
-        gap: clamp(3rem, 6vw, 5.5rem);
+    @media (min-width: 600px) {
+      .brand { gap: 0.7rem; font-size: 1.05rem; letter-spacing: 0.32em; }
+      .site-header { gap: 1.25rem; }
+      .site-header .btn:not(.menu-btn) { padding-inline: 1.25rem; }
+      .reserve-ja { display: none; }
+      .reserve-en { display: inline; }
+    }
+    /* 横に並べると店の添え名まで入らない幅（1100〜1219px）では、添え名を外す */
+    @media (min-width: 600px) and (max-width: 1099px), (min-width: 1220px) {
+      .brand-sub {
+        display: inline-block;
+        margin-left: 0.3rem;
+        padding-left: 0.9rem;
+        border-left: var(--hairline);
+        font-family: var(--font-serif-jp);
+        font-size: var(--fs-label);
+        line-height: 1.5;
+        letter-spacing: 0.2em;
+        color: var(--muted);
       }
     }
-    .hero-copy { order: 2; }
-    .hero-figure { order: 1; }
-    @media (min-width: 880px) {
-      .hero-copy   { order: 1; }
-      .hero-figure { order: 2; }
+    @media (min-width: 1100px) {
+      .menu-btn { display: none; }
+      #site-menu {
+        position: static;
+        display: flex;
+        gap: clamp(1.25rem, 2.2vw, 2rem);
+        margin-right: clamp(0.5rem, 1.4vw, 1.25rem);
+        padding: 0;
+        border: 0;
+        overflow: visible;
+        background: none;
+        clip-path: none;
+      }
+      #site-menu a {
+        min-height: 46px;
+        font-size: var(--fs-label);
+        letter-spacing: 0.2em;
+        color: var(--fg-soft);
+        background-position: 0 calc(50% + 0.95em);
+      }
+      #site-menu li + li { border-top: 0; }
     }
 
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.9rem;
-      font-family: var(--font-serif-en);
-      font-size: 0.72rem;
-      letter-spacing: 0.34em;
-      text-transform: uppercase;
-      color: var(--fg-soft);
-      margin-bottom: 1.8rem;
-      white-space: nowrap;
-    }
-    .hero-eyebrow::before {
-      content: "";
-      width: 2rem;
-      height: 1px;
-      background: var(--line);
-    }
-    .hero h1 {
-      font-family: var(--font-serif-en);
-      font-weight: 300;
-      font-size: clamp(3rem, 7vw, 6rem);
-      line-height: 1.04;
-      letter-spacing: 0.04em;
-      color: var(--fg);
-    }
-    .hero h1 .it {
-      font-style: italic;
-      font-weight: 300;
-      color: var(--fg-soft);
-    }
-    .hero h1 .amp {
-      font-style: italic;
-      font-weight: 300;
-      color: var(--accent);
-      padding: 0 0.05em;
-    }
-    .hero-sub {
-      margin-top: 2rem;
-      font-family: var(--font-serif-jp);
-      font-weight: 500;
-      font-size: clamp(0.95rem, 1.2vw, 1.05rem);
-      letter-spacing: 0.18em;
-      line-height: 2;
-      color: var(--fg);
-      max-width: 26em;
-    }
-    .hero-lead {
-      margin-top: 1.6rem;
-      max-width: 30em;
-      color: var(--fg-soft);
-      font-size: 0.92rem;
-      line-height: 2;
-    }
-    .hero-meta {
-      margin-top: 2.8rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2rem 3rem;
-      padding-top: 1.8rem;
-      border-top: var(--hairline-soft);
-    }
-    .hero-meta dt {
-      font-family: var(--font-serif-en);
-      font-size: 0.68rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.4rem;
-    }
-    .hero-meta dd {
-      font-family: var(--font-serif-jp);
-      font-size: 0.88rem;
-      letter-spacing: 0.08em;
-      color: var(--fg);
-    }
-    .hero-meta dd .num { font-size: 1rem; letter-spacing: 0.04em; }
-
-    .hero-figure {
-      position: relative;
-      aspect-ratio: 4 / 5;
-      overflow: hidden;
-      background: var(--bg-alt);
+    /* ───────────────────────────── PHOTO ───────────────────────────── */
+    /* 写真の白を地の Vélin に掛け合わせ、どの写真も同じ白にそろえる */
+    .photo {
+      isolation: isolate;
+      overflow: clip;
+      background: var(--bg-paper);
       border: var(--hairline-soft);
     }
-    @media (max-width: 879px) {
-      .hero-figure { aspect-ratio: 3 / 4; }
-    }
-    .hero-figure img {
-      width: 100%; height: 100%;
+    .photo img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      filter: saturate(0.78) brightness(1.02);
-      transition: transform 1.6s var(--ease);
-    }
-    .hero-figure:hover img { transform: scale(1.03); }
-    .hero-figure-caption {
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      padding: 0.9rem 1.1rem;
-      background: color-mix(in srgb, var(--bg) 86%, transparent);
-      backdrop-filter: blur(6px);
-      font-family: var(--font-serif-en);
-      font-size: 0.66rem;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--fg-soft);
-      border-left: 1px solid var(--accent);
-      white-space: nowrap;
+      filter: saturate(var(--sat, 0.65)) contrast(0.9) brightness(1.1);
+      mix-blend-mode: multiply;
     }
 
     /* ───────────────────────────── SECTION COMMON ───────────────────────────── */
-    section {
-      max-width: var(--maxw-page);
-      margin: 0 auto;
-      padding: var(--rhythm-section) clamp(1.2rem, 4vw, 3rem);
-    }
-    .section-band {
-      background: var(--bg-alt);
-      max-width: none;
-      padding-block: var(--rhythm-section);
-    }
-    .section-band > .inner {
-      max-width: var(--maxw-page);
-      margin: 0 auto;
-      padding-inline: clamp(1.2rem, 4vw, 3rem);
-    }
+    main > section { padding: var(--rhythm-section) var(--edge); }
+    .band { background: var(--bg-alt); }
 
     .section-head {
       display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 2rem;
-      margin-bottom: clamp(3rem, 5vw, 4.5rem);
-      padding-bottom: 1.6rem;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+      padding-bottom: 1.4rem;
       border-bottom: var(--hairline);
     }
-    @media (max-width: 768px) {
-      .section-head { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
-    }
-    .section-head .left { display: flex; flex-direction: column; gap: 0.9rem; }
+    .section-head .left { display: flex; flex-direction: column; gap: 0.8rem; }
     .section-no {
       font-family: var(--font-serif-en);
-      font-size: 0.7rem;
-      letter-spacing: 0.34em;
-      color: var(--muted);
+      font-size: var(--fs-label);
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
+      color: var(--muted);
     }
     .section-head h2 {
       font-family: var(--font-serif-en);
       font-weight: 400;
-      font-size: clamp(2.4rem, 4vw, 3.4rem);
-      letter-spacing: var(--ls-display);
-      line-height: 1.1;
+      font-size: clamp(2rem, 10vw, 2.4rem);
+      letter-spacing: 0.08em;
+      line-height: 1.15;
       color: var(--fg);
     }
     .section-head h2 .it {
       font-style: italic;
       font-weight: 300;
       color: var(--fg-soft);
+      white-space: nowrap;
     }
     .section-head .right {
-      font-family: var(--font-serif-jp);
-      font-size: 0.78rem;
+      font-size: var(--fs-note);
       font-weight: 500;
-      letter-spacing: 0.3em;
+      letter-spacing: 0.2em;
       color: var(--fg-soft);
-      writing-mode: horizontal-tb;
-      white-space: nowrap;
+    }
+    @media (min-width: 768px) {
+      .section-head {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 2rem;
+        margin-bottom: clamp(3rem, 5vw, 4.5rem);
+      }
+      .section-head h2 { font-size: clamp(2.4rem, 4vw, 3.4rem); letter-spacing: 0.12em; line-height: 1.1; }
+      .section-head .right { white-space: nowrap; }
     }
 
     .section-intro {
       max-width: 38em;
-      font-size: 0.95rem;
       line-height: 2;
       color: var(--fg-soft);
-      margin-bottom: clamp(3rem, 5vw, 4rem);
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
     }
 
-    /* ───────────────────────────── PHILOSOPHY ───────────────────────────── */
-    .philos-list {
+    /* ───────────────────────────── HERO ───────────────────────────── */
+    main > .hero {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: clamp(2.5rem, 4vw, 3.5rem);
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem;
+      padding-block: 1.25rem var(--rhythm-section);
     }
-    @media (min-width: 720px) {
-      .philos-list { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (min-width: 1080px) {
-      .philos-list { grid-template-columns: repeat(4, 1fr); gap: clamp(2rem, 3vw, 2.8rem); }
-    }
-    .philos-card {
-      display: flex;
-      flex-direction: column;
-      gap: 1.4rem;
-    }
-    .philos-img {
-      aspect-ratio: 3 / 4;
-      overflow: hidden;
-      background: var(--bg-paper);
-      border: var(--hairline-soft);
-    }
-    .philos-img img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      filter: saturate(0.7) brightness(1.04);
-      transition: transform 1.4s var(--ease);
-    }
-    .philos-card:hover .philos-img img { transform: scale(1.04); }
-    .philos-label {
-      display: flex;
-      align-items: baseline;
-      gap: 0.8rem;
-      padding-bottom: 0.7rem;
-      border-bottom: var(--hairline-soft);
-    }
-    .philos-label .roman {
+    .hero-figure { position: relative; order: -1; }
+    .hero-figure .photo { aspect-ratio: 5 / 6; }
+    .hero-figure-caption {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      padding: 0.6rem 0.9rem;
+      background: var(--bg);
       font-family: var(--font-serif-en);
-      font-size: 0.7rem;
-      letter-spacing: 0.32em;
+      font-size: var(--fs-label);
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--fg-soft);
+      white-space: nowrap;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+      font-family: var(--font-serif-en);
+      font-size: var(--fs-label);
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--fg-soft);
+    }
+    .hero-eyebrow::before { content: ""; flex: none; width: 2rem; height: 1px; background: var(--line); }
+    /* Cormorant 300 は狭い画面で線が痩せるため、そこだけ 400 */
+    .hero h1 {
+      font-family: var(--font-serif-en);
+      font-weight: 400;
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: 1.04;
+      letter-spacing: 0.04em;
+      color: var(--fg);
+    }
+    .hero h1 .it { font-style: italic; color: var(--fg-soft); }
+    .hero h1 .amp { font-style: italic; color: var(--accent-deep); padding: 0 0.05em; }
+    .hero-sub {
+      margin-top: 1.8rem;
+      font-weight: 500;
+      font-size: 1rem;
+      letter-spacing: 0.16em;
+      line-height: 2;
+    }
+    .hero-lead {
+      margin-top: 1.2rem;
+      max-width: 32em;
+      line-height: 2;
+      color: var(--fg-soft);
+    }
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem 1.5rem;
+      margin-top: 2.2rem;
+      padding-top: 1.6rem;
+      border-top: var(--hairline);
+    }
+    .hero-meta dt, .access-dl dt, .tel-line .label {
+      font-family: var(--font-serif-en);
+      font-size: var(--fs-label);
+      font-weight: 500;
+      line-height: 1.6;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--muted);
     }
-    .philos-label .ja {
-      font-family: var(--font-serif-jp);
-      font-weight: 500;
-      font-size: 1.05rem;
-      letter-spacing: 0.16em;
-      color: var(--fg);
+    .hero-meta dd .num { font-size: 1.1em; }
+
+    @media (min-width: 720px) {
+      main > .hero {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: clamp(2rem, 6vw, 5.5rem);
+        align-items: end;
+        padding-block: clamp(3.5rem, 9vw, 8rem) clamp(4rem, 8vw, 7rem);
+      }
+      .hero-figure { order: 0; }
+      .hero-figure .photo { aspect-ratio: 4 / 5; }
+      .hero-eyebrow { margin-bottom: 1.6rem; }
     }
-    .philos-card p {
-      font-size: 0.88rem;
-      line-height: 2;
-      color: var(--fg-soft);
+    @media (min-width: 1000px) {
+      .hero h1 { font-weight: 300; }
+      .hero-meta { grid-template-columns: repeat(4, auto); justify-content: space-between; }
     }
 
-    /* ───────────────────────────── MENU ───────────────────────────── */
-    .menu-list {
+    /* ───────────────────────────── PHILOSOPHY ───────────────────────────── */
+    .philos-list { display: grid; gap: 3rem clamp(1.75rem, 3vw, 2.8rem); }
+    @media (min-width: 600px)  { .philos-list { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1080px) { .philos-list { grid-template-columns: repeat(4, 1fr); } }
+    .philos-card .photo { aspect-ratio: 3 / 4; }
+    .philos-label, .artisan-name {
       display: flex;
-      flex-direction: column;
-      gap: 0;
+      align-items: baseline;
+      gap: 0.8rem;
+      margin-top: 1.2rem;
+      padding-bottom: 0.6rem;
+      border-bottom: var(--hairline);
+    }
+    .philos-label .roman {
+      font-family: var(--font-serif-en);
+      font-size: var(--fs-label);
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .philos-label .ja { font-weight: 500; font-size: 1.1rem; letter-spacing: 0.16em; }
+    .philos-card p, .artisan p { margin-top: 1rem; color: var(--fg-soft); }
+
+    /* ───────────────────────────── MENU ───────────────────────────── */
+    /* 行の高さを 1fr でそろえ、枠は「行の高さ × 番号」だけ動く。上に 2px・下に 1px はみ出して、上下の線を覆う */
+    .menu-list {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-auto-rows: 1fr;
+      border-top: var(--hairline);
+    }
+    .menu-frame {
+      position: absolute;
+      z-index: -1;
+      grid-row: 1 / 2;
+      inset: -2px -0.75rem -1px;
+      background: var(--bg);
+      border: var(--hairline);
+      translate: 0 round(calc(var(--row, 0) * (100% - 3px)), 1px);
+      transition: translate 350ms var(--settle);
+      pointer-events: none;
     }
     .menu-row {
       display: grid;
-      grid-template-columns: auto 1fr auto auto;
-      gap: clamp(1rem, 3vw, 2.4rem);
+      grid-template-columns: 1.75rem 1fr auto;
+      column-gap: 0.75rem;
+      align-content: center;
       align-items: baseline;
-      padding: 2.2rem 0;
-      border-bottom: var(--hairline-soft);
+      padding-block: 1.6rem;
+      position: relative;
     }
-    .menu-row:first-child { border-top: var(--hairline-soft); }
-    @media (max-width: 768px) {
-      .menu-row {
-        grid-template-columns: auto 1fr;
-        grid-template-areas:
-          "no   name"
-          "desc desc"
-          "dur  price";
-        row-gap: 1rem;
-        padding: 2rem 0;
-      }
-      .menu-row .menu-no    { grid-area: no; }
-      .menu-row .menu-name  { grid-area: name; }
-      .menu-row .menu-desc  { grid-area: desc; }
-      .menu-row .menu-dur   { grid-area: dur; }
-      .menu-row .menu-price { grid-area: price; text-align: right; }
+    .menu-row::after {
+      content: "";
+      position: absolute;
+      z-index: -2;
+      inset: auto 0 0;
+      height: 1px;
+      background: var(--line);
     }
     .menu-no {
+      grid-area: 1 / 1;
       font-family: var(--font-serif-en);
-      font-size: 0.78rem;
-      letter-spacing: 0.28em;
-      color: var(--muted);
-      min-width: 2.4rem;
-    }
-    .menu-name {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-    .menu-name .en {
-      font-family: var(--font-serif-en);
-      font-weight: 400;
-      font-size: 1.45rem;
-      letter-spacing: 0.08em;
-      line-height: 1.2;
-      color: var(--fg);
-    }
-    .menu-name .ja {
-      font-family: var(--font-serif-jp);
+      font-size: var(--fs-label);
       font-weight: 500;
-      font-size: 0.8rem;
-      letter-spacing: 0.24em;
-      color: var(--fg-soft);
+      letter-spacing: 0.1em;
+      color: var(--muted);
     }
-    .menu-desc {
-      font-size: 0.86rem;
-      line-height: 1.95;
-      color: var(--fg-soft);
-      max-width: 36ch;
-    }
-    .menu-dur {
+    .menu-name  { grid-area: 1 / 2 / 3; }
+    .menu-price { grid-area: 1 / 3; text-align: right; }
+    .menu-dur   { grid-area: 2 / 3; align-self: end; text-align: right; }
+    .menu-desc  { grid-area: 3 / 2 / auto / -1; margin-top: 0.7rem; line-height: 1.85; color: var(--fg-soft); }
+    .menu-name .en {
+      display: block;
       font-family: var(--font-serif-en);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.85rem;
+      font-size: 1.35rem;
+      letter-spacing: 0.05em;
+      line-height: 1.3;
+    }
+    .menu-name .ja, .journal-body .ja {
+      display: block;
+      font-weight: 500;
+      font-size: var(--fs-note);
       letter-spacing: 0.14em;
       color: var(--fg-soft);
-      white-space: nowrap;
     }
-    .menu-price {
+    .menu-dur { font-size: 1rem; letter-spacing: 0.06em; color: var(--fg-soft); white-space: nowrap; }
+    .menu-price { font-size: 1.3rem; font-weight: 500; letter-spacing: 0.02em; line-height: 1.3; white-space: nowrap; }
+    .menu-price .small { margin-right: 0.2em; font-size: 0.75em; color: var(--muted); }
+    .menu-note { margin-top: 1.8rem; font-size: var(--fs-note); letter-spacing: 0.08em; line-height: 2; color: var(--muted); }
+
+    @media (min-width: 900px) {
+      .menu-frame { inset-inline: -1.5rem; }
+      .menu-row {
+        grid-template-columns: 2.5rem 15rem 1fr 5rem 6rem;
+        column-gap: 1.5rem;
+        padding-block: 1.9rem;
+      }
+      .menu-row > * { grid-area: auto; }
+      .menu-name .en { font-size: 1.5rem; letter-spacing: 0.08em; line-height: 1.2; }
+      .menu-name .ja { margin-top: 0.3rem; }
+      .menu-desc { margin-top: 0; }
+      .menu-dur { align-self: baseline; }
+    }
+
+    /* ───────────────────────────── QUOTE STRIPE ───────────────────────────── */
+    .quote {
+      padding: clamp(5.5rem, 9vw, 8rem) var(--gutter) clamp(4.5rem, 8vw, 7rem);
+      background: var(--bg-paper);
+      border-block: var(--hairline-soft);
+      text-align: center;
+    }
+    .quote blockquote {
+      position: relative;
+      max-width: 32em;
+      margin-inline: auto;
       font-family: var(--font-serif-en);
-      font-variant-numeric: tabular-nums;
-      font-size: 1.1rem;
       font-weight: 400;
-      letter-spacing: 0.04em;
-      color: var(--fg);
-      white-space: nowrap;
+      font-style: italic;
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      line-height: 1.4;
+      letter-spacing: 0.02em;
     }
-    .menu-price .small {
-      font-family: var(--font-serif-jp);
-      font-size: 0.7rem;
-      letter-spacing: 0.18em;
-      color: var(--muted);
-      margin-right: 0.3rem;
+    @media (min-width: 768px) { .quote blockquote { font-weight: 300; } }
+    .quote blockquote::before {
+      content: "“";
+      content: "“" / "";   /* 読み上げない */
+      position: absolute;
+      inset: -2.6rem 0 auto;
+      font-size: 3rem;
+      font-style: normal;
+      line-height: 1;
+      color: var(--accent);
     }
-    .menu-note {
-      margin-top: 2.4rem;
-      font-size: 0.78rem;
-      letter-spacing: 0.16em;
+    .quote .ja { margin-top: 1.6rem; font-weight: 500; letter-spacing: 0.18em; color: var(--fg-soft); }
+    .quote .attr {
+      margin-top: 1rem;
+      font-family: var(--font-serif-en);
+      font-size: var(--fs-label);
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
       color: var(--muted);
-      line-height: 2;
     }
 
     /* ───────────────────────────── ATELIER ───────────────────────────── */
-    .atelier-stack {
-      display: flex;
-      flex-direction: column;
-      gap: clamp(2rem, 4vw, 3.2rem);
-      max-width: 920px;
-      margin: 0 auto;
-    }
-    .atelier-figure {
-      position: relative;
-      overflow: hidden;
-      background: var(--bg-paper);
-      border: var(--hairline-soft);
-    }
-    .atelier-figure.wide  { aspect-ratio: 16 / 9; }
-    .atelier-figure.tall  { aspect-ratio: 3 / 4; max-width: 560px; margin-left: auto; }
-    .atelier-figure.square { aspect-ratio: 1 / 1; max-width: 520px; }
-    @media (max-width: 768px) {
-      .atelier-figure.tall, .atelier-figure.square { max-width: 100%; margin-inline: 0; }
-    }
-    .atelier-figure img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      filter: saturate(0.78) brightness(1.02);
-      transition: transform 1.6s var(--ease);
-    }
-    .atelier-figure:hover img { transform: scale(1.03); }
+    .atelier-stack { display: grid; gap: clamp(2.5rem, 5vw, 4.5rem); }
+    .atelier-figure.wide .photo   { aspect-ratio: 16 / 9; }
+    .atelier-figure.tall .photo   { aspect-ratio: 3 / 4; }
+    .atelier-figure.square .photo { aspect-ratio: 1; }
+    .atelier-figure.tall   { width: min(100%, 560px); justify-self: end; }
+    .atelier-figure.square { width: min(100%, 520px); }
     .atelier-caption {
-      margin-top: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 0.9rem;
+      margin-top: 0.8rem;
       font-family: var(--font-serif-en);
-      font-size: 0.7rem;
-      letter-spacing: 0.3em;
+      font-size: var(--fs-label);
+      font-weight: 500;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--muted);
     }
     .atelier-caption .ja {
       font-family: var(--font-serif-jp);
-      font-size: 0.75rem;
-      letter-spacing: 0.2em;
+      font-size: var(--fs-note);
+      letter-spacing: 0.14em;
       color: var(--fg-soft);
-      text-transform: none;
-      margin-left: 0.8rem;
-      padding-left: 0.9rem;
-      border-left: var(--hairline);
     }
 
     /* ───────────────────────────── ARTISANS ───────────────────────────── */
-    .artisans-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: clamp(2.5rem, 4vw, 3.5rem);
-    }
-    @media (min-width: 760px) {
-      .artisans-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (min-width: 1040px) {
-      .artisans-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    .artisan {
-      display: flex;
-      flex-direction: column;
-      gap: 1.4rem;
-    }
-    .artisan-img {
-      aspect-ratio: 4 / 5;
-      overflow: hidden;
-      background: var(--bg-paper);
-      border: var(--hairline-soft);
-    }
-    .artisan-img img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      filter: saturate(0.7) brightness(1.04);
-      transition: transform 1.4s var(--ease);
-    }
-    .artisan:hover .artisan-img img { transform: scale(1.04); }
-    .artisan-name {
-      display: flex;
-      align-items: baseline;
-      gap: 0.8rem;
-      padding-bottom: 0.7rem;
-      border-bottom: var(--hairline-soft);
-    }
+    .artisans-grid { display: grid; gap: 3rem clamp(1.75rem, 4vw, 3.5rem); }
+    @media (min-width: 720px) { .artisans-grid { grid-template-columns: repeat(3, 1fr); } }
+    .artisan .photo { aspect-ratio: 4 / 5; }
     .artisan-name .surname {
+      font-family: var(--font-serif-en);
+      font-size: 1.6rem;
+      letter-spacing: 0.06em;
+      line-height: 1.3;
+    }
+    .artisan-name .ja { font-size: var(--fs-note); letter-spacing: 0.2em; color: var(--fg-soft); }
+    .artisan-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem 1.1rem;
+      margin-top: 0.9rem;
+      font-family: var(--font-serif-en);
+      font-size: var(--fs-label);
+      font-weight: 500;
+      line-height: 1.7;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ───────────────────────────── JOURNAL ───────────────────────────── */
+    .journal-item { display: grid; gap: 0.5rem; padding-block: 1.9rem; border-bottom: var(--hairline); }
+    main .journal-item:first-child { padding-top: 0; }
+    .journal-date { font-size: 1rem; font-weight: 500; letter-spacing: 0.1em; line-height: 1.5; color: var(--accent-ink); white-space: nowrap; }
+    .journal-body h3 {
+      font-family: var(--font-serif-en);
+      font-weight: 400;
+      font-size: 1.45rem;
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+    }
+    .journal-body .ja { margin-top: 0.4rem; }
+    .journal-body p:not(.ja) { max-width: 40em; margin-top: 0.6rem; color: var(--fg-soft); }
+    .journal-tag {
+      font-family: var(--font-serif-en);
+      font-size: var(--fs-label);
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    @media (min-width: 768px) {
+      .journal-item {
+        grid-template-columns: 8rem 1fr auto;
+        gap: clamp(1.4rem, 3vw, 2.6rem);
+        align-items: baseline;
+        padding-block: 2.4rem;
+      }
+    }
+
+    /* ───────────────────────────── ACCESS / RESERVATION ───────────────────────────── */
+    .access-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem clamp(3rem, 5vw, 5rem); }
+    @media (min-width: 880px) { .access-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .access-block h3 {
+      margin-bottom: 1.4rem;
+      padding-bottom: 0.9rem;
+      border-bottom: var(--hairline);
       font-family: var(--font-serif-en);
       font-weight: 400;
       font-size: 1.6rem;
       letter-spacing: 0.08em;
-      color: var(--fg);
-    }
-    .artisan-name .ja {
-      font-family: var(--font-serif-jp);
-      font-size: 0.78rem;
-      letter-spacing: 0.24em;
-      color: var(--fg-soft);
-    }
-    .artisan-meta {
-      font-family: var(--font-serif-en);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.72rem;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem 1.2rem;
-    }
-    .artisan-meta .role { color: var(--fg-soft); }
-    .artisan p {
-      font-size: 0.86rem;
-      line-height: 2;
-      color: var(--fg-soft);
-    }
-
-    /* ───────────────────────────── JOURNAL ───────────────────────────── */
-    .journal-list {
-      display: flex;
-      flex-direction: column;
-    }
-    .journal-item {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      gap: clamp(1.4rem, 3vw, 2.6rem);
-      align-items: baseline;
-      padding: 2.4rem 0;
-      border-bottom: var(--hairline-soft);
-      transition: background var(--dur-base) var(--ease);
-    }
-    .journal-item:first-child { border-top: var(--hairline-soft); }
-    .journal-item:hover { background: var(--bg-paper); padding-inline: 1rem; margin-inline: -1rem; }
-    @media (max-width: 768px) {
-      .journal-item {
-        grid-template-columns: 1fr;
-        gap: 0.8rem;
-        padding: 2rem 0;
-      }
-      .journal-item:hover { padding-inline: 0; margin-inline: 0; background: transparent; }
-    }
-    .journal-date {
-      font-family: var(--font-serif-en);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.85rem;
-      letter-spacing: 0.18em;
-      color: var(--accent);
-      white-space: nowrap;
-      min-width: 6rem;
-    }
-    .journal-body { display: flex; flex-direction: column; gap: 0.6rem; }
-    .journal-body h3 {
-      font-family: var(--font-serif-en);
-      font-weight: 400;
-      font-size: 1.5rem;
-      letter-spacing: 0.04em;
       line-height: 1.3;
-      color: var(--fg);
-    }
-    .journal-body .ja {
-      font-family: var(--font-serif-jp);
-      font-weight: 500;
-      font-size: 0.84rem;
-      letter-spacing: 0.18em;
-      color: var(--fg-soft);
-    }
-    .journal-body p {
-      font-size: 0.86rem;
-      line-height: 1.95;
-      color: var(--fg-soft);
-      max-width: 56ch;
-      margin-top: 0.4rem;
-    }
-    .journal-tag {
-      font-family: var(--font-serif-en);
-      font-size: 0.68rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    /* ───────────────────────────── ACCESS / RESERVATION ───────────────────────────── */
-    .access-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: clamp(3rem, 5vw, 4.5rem);
-    }
-    @media (min-width: 880px) {
-      .access-grid { grid-template-columns: 1fr 1fr; gap: clamp(3rem, 5vw, 5rem); }
-    }
-    .access-block { display: flex; flex-direction: column; gap: 1.4rem; }
-    .access-block h3 {
-      font-family: var(--font-serif-en);
-      font-weight: 400;
-      font-size: 1.7rem;
-      letter-spacing: 0.1em;
-      line-height: 1.2;
-      padding-bottom: 1rem;
-      border-bottom: var(--hairline);
     }
     .access-block h3 .ja {
       display: block;
-      font-family: var(--font-serif-jp);
       font-weight: 500;
-      font-size: 0.78rem;
-      letter-spacing: 0.28em;
+      font-size: var(--fs-note);
+      letter-spacing: 0.2em;
+      line-height: 1.9;
       color: var(--fg-soft);
-      margin-top: 0.6rem;
     }
-    .access-dl {
-      display: grid;
-      grid-template-columns: 8rem 1fr;
-      gap: 1.2rem 1.4rem;
-      font-size: 0.9rem;
-      line-height: 1.85;
+    .access-dl dd { padding-bottom: 1.1rem; }
+    .access-dl dd .sub { display: block; font-size: var(--fs-note); color: var(--fg-soft); }
+    .access-dl dd .num { font-size: 1.1em; }
+    @media (min-width: 480px) {
+      .access-dl { display: grid; grid-template-columns: 7rem 1fr; column-gap: 1.4rem; }
+      .access-dl dt { padding-top: 0.35rem; }
     }
-    @media (max-width: 480px) {
-      .access-dl { grid-template-columns: 1fr; gap: 0.3rem 0; }
-      .access-dl dd { padding-bottom: 1rem; border-bottom: var(--hairline-soft); margin-bottom: 0.3rem; }
-      .access-dl dd:last-child { border-bottom: 0; }
-    }
-    .access-dl dt {
-      font-family: var(--font-serif-en);
-      font-size: 0.7rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--muted);
-      padding-top: 0.35rem;
-    }
-    .access-dl dd { color: var(--fg); }
-    .access-dl dd .sub { display: block; color: var(--fg-soft); font-size: 0.82rem; margin-top: 0.4rem; }
-    .access-dl dd .num { font-size: 0.95rem; }
 
     .reserve-card {
+      align-self: start;
+      scroll-margin-top: 1rem;
+      padding: clamp(1.25rem, 4vw, 3rem);
       background: var(--bg-paper);
       border: var(--hairline);
-      padding: clamp(2rem, 4vw, 3rem);
-      display: flex;
-      flex-direction: column;
-      gap: 1.6rem;
     }
-    .reserve-card .tel-line {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      padding-bottom: 1.4rem;
-      border-bottom: var(--hairline-soft);
-    }
-    .reserve-card .tel-line .label {
-      font-family: var(--font-serif-en);
-      font-size: 0.7rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .reserve-card .tel {
-      font-family: var(--font-serif-en);
-      font-variant-numeric: tabular-nums;
-      font-size: clamp(1.6rem, 2.6vw, 2rem);
-      font-weight: 400;
-      letter-spacing: 0.06em;
-      color: var(--fg);
-      white-space: nowrap;
-    }
-    .reserve-card .tel-hours {
-      font-family: var(--font-serif-jp);
-      font-size: 0.78rem;
-      letter-spacing: 0.16em;
-      color: var(--fg-soft);
-    }
-    .reserve-card ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-      font-size: 0.86rem;
-      line-height: 1.9;
-      color: var(--fg);
-    }
-    .reserve-card ul li {
-      padding-left: 1.2rem;
-      position: relative;
-    }
-    .reserve-card ul li::before {
+    /* 広い画面では、節の見出しごと見える所で止める */
+    @media (min-width: 880px) { .reserve-card { scroll-margin-top: 15rem; } }
+    .tel-line { display: grid; justify-items: start; padding-bottom: 1rem; border-bottom: var(--hairline); }
+    .tel { font-size: clamp(1.7rem, 2.6vw, 2rem); letter-spacing: 0.04em; line-height: 1; white-space: nowrap; }
+    .tel-hours { font-size: var(--fs-note); letter-spacing: 0.1em; color: var(--fg-soft); }
+    .reserve-card ul { display: grid; gap: 0.6rem; margin-block: 1.4rem 1rem; }
+    .reserve-card li { position: relative; padding-left: 1.2rem; }
+    .reserve-card li::before {
       content: "";
       position: absolute;
       left: 0;
-      top: 0.85em;
+      top: 0.95em;
       width: 0.5rem;
       height: 1px;
       background: var(--accent);
     }
-    .reserve-card .mail {
+    .mail {
       font-family: var(--font-serif-en);
-      font-size: 0.95rem;
-      letter-spacing: 0.06em;
-      color: var(--fg);
-      border-bottom: 1px solid var(--accent);
-      padding-bottom: 0.2rem;
-      align-self: flex-start;
-      white-space: nowrap;
-      transition: color var(--dur-quick) var(--ease);
-    }
-    .reserve-card .mail:hover { color: var(--accent-deep); }
-
-    /* ───────────────────────────── QUOTE STRIPE ───────────────────────────── */
-    .quote {
-      background: var(--bg-paper);
-      border-top: var(--hairline-soft);
-      border-bottom: var(--hairline-soft);
-      padding: clamp(5rem, 9vw, 8rem) clamp(1.5rem, 5vw, 4rem);
-      text-align: center;
-    }
-    .quote blockquote {
-      max-width: 32em;
-      margin: 0 auto;
-      font-family: var(--font-serif-en);
-      font-weight: 300;
-      font-style: italic;
-      font-size: clamp(1.6rem, 3vw, 2.3rem);
-      line-height: 1.4;
-      letter-spacing: 0.02em;
-      color: var(--fg);
-      position: relative;
-    }
-    .quote blockquote::before {
-      content: "“";
-      position: absolute;
-      top: -1.4rem;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 3rem;
-      color: var(--accent);
-      font-style: normal;
-      line-height: 1;
-    }
-    .quote .ja {
-      margin-top: 1.8rem;
-      font-family: var(--font-serif-jp);
+      font-size: 1.05rem;
       font-weight: 500;
-      font-size: 0.88rem;
-      letter-spacing: 0.3em;
-      color: var(--fg-soft);
-    }
-    .quote .attr {
-      margin-top: 1.4rem;
-      font-family: var(--font-serif-en);
-      font-size: 0.7rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--muted);
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      background:
+        linear-gradient(var(--accent-ink), var(--accent-ink)) 0 calc(50% + 0.85em) / 0 1px no-repeat,
+        linear-gradient(var(--accent), var(--accent)) 0 calc(50% + 0.85em) / 100% 1px no-repeat;
     }
 
     /* ───────────────────────────── FOOTER ───────────────────────────── */
-    footer.site-footer {
+    .site-footer {
+      padding: clamp(3.5rem, 6vw, 6rem) var(--edge) 2.5rem;
       background: var(--bg-alt);
-      padding: clamp(4rem, 6vw, 6rem) clamp(1.2rem, 4vw, 3rem) 2.5rem;
-      border-top: var(--hairline-soft);
+      border-top: var(--hairline);
     }
-    .footer-inner {
-      max-width: var(--maxw-page);
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: clamp(2.5rem, 4vw, 3.5rem);
-    }
-    @media (min-width: 720px) {
-      .footer-inner { grid-template-columns: 1.4fr 1fr 1fr; }
-    }
-    .footer-brand .name {
-      font-family: var(--font-serif-en);
-      font-size: 1.4rem;
-      letter-spacing: 0.32em;
-      color: var(--fg);
-    }
-    .footer-brand p {
-      margin-top: 1.2rem;
-      font-size: 0.82rem;
-      line-height: 2;
-      color: var(--fg-soft);
-      max-width: 24em;
-    }
+    .footer-inner { display: grid; gap: 2.25rem clamp(2rem, 4vw, 3.5rem); }
+    @media (min-width: 768px) { .footer-inner { grid-template-columns: 1.4fr 0.8fr auto; } }
+    .footer-brand .name { font-family: var(--font-serif-en); font-size: 1.4rem; letter-spacing: 0.28em; line-height: 1.4; }
+    .footer-brand .name + p { max-width: 26em; margin-top: 0.8rem; color: var(--fg-soft); }
     .footer-col h4 {
       font-family: var(--font-serif-en);
-      font-weight: 400;
-      font-size: 0.74rem;
-      letter-spacing: 0.32em;
+      font-weight: 500;
+      font-size: var(--fs-label);
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 1.2rem;
     }
-    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; font-size: 0.86rem; }
-    .footer-col a:hover { color: var(--accent-deep); border-bottom: 1px solid var(--accent); padding-bottom: 1px; }
     .footer-base {
-      max-width: var(--maxw-page);
-      margin: clamp(3.5rem, 5vw, 5rem) auto 0;
-      padding-top: 2rem;
-      border-top: var(--hairline-soft);
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem 2rem;
-      align-items: baseline;
+      gap: 0.4rem 2rem;
       justify-content: space-between;
+      margin-top: clamp(2.5rem, 5vw, 5rem);
+      padding-top: 1.6rem;
+      border-top: var(--hairline);
       font-family: var(--font-serif-en);
-      font-size: 0.7rem;
-      letter-spacing: 0.26em;
+      font-size: var(--fs-label);
+      font-weight: 500;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--muted);
     }
 
     /* ───────────────────────────── REVEAL ───────────────────────────── */
-    .reveal {
+    /* 隠すのは JS が動いて .js が付いたときだけ */
+    .js .reveal {
       opacity: 0;
-      transform: translateY(28px);
-      transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease);
+      translate: 0 1.25rem;
+      transition: opacity var(--dur-slow) var(--ease), translate var(--dur-slow) var(--ease);
     }
-    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .js .reveal.is-visible { opacity: 1; translate: none; }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.001ms !important;
-        scroll-behavior: auto !important;
-      }
-      .reveal { opacity: 1; transform: none; }
-      .hero-figure img, .philos-card:hover .philos-img img,
-      .atelier-figure:hover img, .artisan:hover .artisan-img img { transform: none; }
-    }
-
-    /* ───────────────────────────── MOBILE TYPOGRAPHY ───────────────────────────── */
-    /* Cormorant 300 はモバイルで線痩せするため 400 に昇格 */
-    @media (max-width: 768px) {
-      .hero h1,
-      .quote blockquote {
-        font-weight: 400;
-      }
-      .hero h1 .it,
-      .quote blockquote {
-        font-weight: 400;
-      }
-      body { font-size: 0.92rem; }
-      .menu-name .en { font-size: 1.25rem; }
-      .artisan-name .surname { font-size: 1.4rem; }
-      .journal-body h3 { font-size: 1.3rem; }
-      .access-block h3 { font-size: 1.4rem; }
-      .hero { padding-top: clamp(3rem, 8vw, 5rem); }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
 
+  <a class="skip" href="#main">本文へ</a>
+
   <!-- ───────── HEADER ───────── -->
   <header class="site-header">
-    <a class="brand" href="#top">
-      <span class="brand-mark" aria-hidden="true"></span>
-      MAISON&nbsp;IVOIRE
-      <span class="brand-sub">銀座メゾン</span>
-    </a>
-    <nav class="top" aria-label="グローバル">
-      <ul>
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>MAISON&nbsp;IVOIRE<span class="brand-sub">銀座メゾン</span></a>
+    <nav class="site-nav" aria-label="ページ内">
+      <button class="btn menu-btn" type="button" popovertarget="site-menu" aria-controls="site-menu" aria-label="メニュー">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 7h20"/><path d="M0 13h20"/></svg>
+      </button>
+      <ul id="site-menu" popover="auto">
         <li><a href="#philosophy">Philosophy</a></li>
         <li><a href="#menu">Menu</a></li>
         <li><a href="#atelier">Atelier</a></li>
@@ -1007,504 +853,331 @@
         <li><a href="#access">Access</a></li>
       </ul>
     </nav>
-    <a class="header-reserve" href="#access">Reservation</a>
+    <a class="btn" href="#reservation"><span class="reserve-ja">ご予約</span><span class="reserve-en">Reservation</span></a>
   </header>
 
-  <!-- ───────── HERO ───────── -->
-  <section class="hero" id="top" aria-label="ヒーロー">
-    <div class="hero-copy">
-      <span class="hero-eyebrow">Ginza, Tokyo &nbsp;/&nbsp; Est. MMVII</span>
-      <h1>
-        White,<br>
-        in <span class="it">three</span> <span class="amp">&amp;</span><br>
-        a half tones.
-      </h1>
-      <p class="hero-sub">
-        白の階調と、銀の道具と、自然光のあいだに。<br>
-        髪のための、静かな銀座メゾン。
-      </p>
-      <p class="hero-lead">
-        MAISON IVOIRE は、東京銀座に佇む小さなトータル美容メゾン。
-        ヘアを中心に、頭皮・所作・時間そのものを設える。装いではなく、纏う前の素になる場所として。
-      </p>
-      <dl class="hero-meta">
-        <div>
-          <dt>House</dt>
-          <dd>Ginza Hommura</dd>
-        </div>
-        <div>
-          <dt>Since</dt>
-          <dd><span class="num">2007</span></dd>
-        </div>
-        <div>
-          <dt>Chairs</dt>
-          <dd><span class="num">6</span>&nbsp;席</dd>
-        </div>
-        <div>
-          <dt>Reservation</dt>
-          <dd>完全予約制</dd>
-        </div>
-      </dl>
-    </div>
-    <figure class="hero-figure">
-      <img
-        src="https://images.unsplash.com/photo-1522338242992-e1a54906a8da?auto=format&fit=crop&w=1100&q=80"
-        alt="自然光の差し込む白い窓辺と、淡いアイボリーのドレープ"
-        loading="eager"
-      />
-      <figcaption class="hero-figure-caption">North Light · 北側採光</figcaption>
-    </figure>
-  </section>
+  <main id="main">
 
-  <!-- ───────── PHILOSOPHY ───────── -->
-  <section id="philosophy" aria-label="メゾンの哲学">
-    <div class="section-head">
-      <div class="left">
-        <span class="section-no">No. 01 — Philosophy</span>
-        <h2>The four <span class="it">elements</span><br>of a maison.</h2>
+    <!-- ───────── HERO ───────── -->
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">Ginza, Tokyo &nbsp;/&nbsp; Est. MMVII</p>
+        <h1>White,<br>in <span class="it">three</span> <span class="amp">&amp;</span><br>a half tones.</h1>
+        <p class="hero-sub"><span class="ph">白の階調と、</span><span class="ph">銀の道具と、</span><span class="ph">自然光のあいだに。</span><br><span class="ph">髪のための、</span><span class="ph">静かな銀座メゾン。</span></p>
+        <p class="hero-lead">MAISON IVOIRE は、東京銀座に佇む<wbr>小さな<wbr>トータル美容メゾン。ヘアを中心に、頭皮・所作・時間そのものを<wbr>設える。装いではなく、纏う前の<wbr>素になる<wbr>場所として。</p>
+        <dl class="hero-meta">
+          <div>
+            <dt>House</dt>
+            <dd>Ginza Hommura</dd>
+          </div>
+          <div>
+            <dt>Since</dt>
+            <dd><span class="num">2007</span></dd>
+          </div>
+          <div>
+            <dt>Chairs</dt>
+            <dd><span class="num">6</span>&nbsp;席</dd>
+          </div>
+          <div>
+            <dt>Reservation</dt>
+            <dd>完全予約制</dd>
+          </div>
+        </dl>
       </div>
-      <div class="right">メゾンを支える、四つの素地。</div>
-    </div>
+      <figure class="hero-figure">
+        <div class="photo"><img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&ar=4:5&q=75&w=800" srcset="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&ar=4:5&q=75&w=480 480w, https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&ar=4:5&q=75&w=800 800w, https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&ar=4:5&q=75&w=1200 1200w" sizes="(min-width: 1180px) 478px, (min-width: 720px) 43vw, calc(100vw - 40px)" alt="白い薄布のカーテン越しに自然光が回る、白い部屋の窓辺。木の丸い卓と椅子" fetchpriority="high"></div>
+        <figcaption class="hero-figure-caption">North Light · 北側採光</figcaption>
+      </figure>
+    </section>
 
-    <p class="section-intro reveal">
-      メゾンは、特別な技術ではなく、当たり前のものの選び方で成り立っている。
-      水・光・道具・所作。四つの素地を整えるところからしか、白の階調は生まれない。
-    </p>
-
-    <div class="philos-list">
-      <article class="philos-card reveal">
-        <div class="philos-img">
-          <img
-            src="https://images.unsplash.com/photo-1502740479091-635887520276?auto=format&fit=crop&w=800&q=80"
-            alt="白い陶器の器に注がれる、澄んだ水の表面"
-            loading="lazy"
-          />
+    <!-- ───────── PHILOSOPHY ───────── -->
+    <section id="philosophy" aria-label="メゾンの哲学">
+      <div class="section-head">
+        <div class="left">
+          <span class="section-no">No. 01 — Philosophy</span>
+          <h2>The four <span class="it">elements</span><br>of a maison.</h2>
         </div>
-        <div class="philos-label">
-          <span class="roman">I &nbsp;Eau</span>
-          <span class="ja">水</span>
-        </div>
-        <p>軟水循環濾過と適温の二槽式シャンプー台。髪が水を含む音まで設計の一部として整える。</p>
-      </article>
-
-      <article class="philos-card reveal">
-        <div class="philos-img">
-          <img
-            src="https://images.unsplash.com/photo-1518693298222-2c0c5f7cd4eb?auto=format&fit=crop&w=800&q=80"
-            alt="白いレースカーテン越しに差し込む、午後の柔らかな自然光"
-            loading="lazy"
-          />
-        </div>
-        <div class="philos-label">
-          <span class="roman">II &nbsp;Lumière</span>
-          <span class="ja">光</span>
-        </div>
-        <p>北側採光と演色性 Ra 96 の灯。色の見極めを、銀座の窓ごしの自然光に委ねる時間。</p>
-      </article>
-
-      <article class="philos-card reveal">
-        <div class="philos-img">
-          <img
-            src="https://images.unsplash.com/photo-1519415943484-9fa1873496d4?auto=format&fit=crop&w=800&q=80"
-            alt="白い布の上に整然と並べられた、銀色のはさみと櫛"
-            loading="lazy"
-          />
-        </div>
-        <div class="philos-label">
-          <span class="roman">III &nbsp;Outils</span>
-          <span class="ja">道具</span>
-        </div>
-        <p>関の鋼を打ち直した専用鋏、檜の梳櫛、晒木綿の白布。一人一卓のための、固有の道具立て。</p>
-      </article>
-
-      <article class="philos-card reveal">
-        <div class="philos-img">
-          <img
-            src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80"
-            alt="施術中、白衣の袖から覗く整えられた手元の所作"
-            loading="lazy"
-          />
-        </div>
-        <div class="philos-label">
-          <span class="roman">IV &nbsp;Geste</span>
-          <span class="ja">所作</span>
-        </div>
-        <p>触れ方、歩幅、声の高さ。技術と同じ重さで、銀座メゾンの所作を稽古する。</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- ───────── MENU ───────── -->
-  <div class="section-band">
-    <div class="inner">
-      <section id="menu" aria-label="メニュー" style="padding:0">
-        <div class="section-head">
-          <div class="left">
-            <span class="section-no">No. 02 — Menu</span>
-            <h2>Hair, scalp <span class="it">&amp;</span><br>the maison ritual.</h2>
-          </div>
-          <div class="right">髪のための、六つの仕度。</div>
-        </div>
-
-        <p class="section-intro reveal">
-          すべてのメニューは、所要時間と工程を明示しています。価格は税込・初回再訪同額。
-          指名料は別途、追加施術はカウンセリングののち、希望時のみご案内いたします。
-        </p>
-
-        <div class="menu-list">
-
-          <article class="menu-row reveal">
-            <span class="menu-no">01</span>
-            <div class="menu-name">
-              <span class="en">Coupe Ivoire</span>
-              <span class="ja">象牙のカット</span>
-            </div>
-            <p class="menu-desc">骨格と髪質の診立て、北側採光下での乾燥仕上げまで。基準となる一回。</p>
-            <span class="menu-dur">90 min</span>
-            <span class="menu-price"><span class="small">¥</span>13,200</span>
-          </article>
-
-          <article class="menu-row reveal">
-            <span class="menu-no">02</span>
-            <div class="menu-name">
-              <span class="en">Couleur Velin</span>
-              <span class="ja">羊皮紙のカラー</span>
-            </div>
-            <p class="menu-desc">低アルカリ調剤＋トリートメント同時施術。白髪の境目を象牙色の階調に編み直す。</p>
-            <span class="menu-dur">150 min</span>
-            <span class="menu-price"><span class="small">¥</span>22,000</span>
-          </article>
-
-          <article class="menu-row reveal">
-            <span class="menu-no">03</span>
-            <div class="menu-name">
-              <span class="en">Soin Marbre</span>
-              <span class="ja">大理石のトリートメント</span>
-            </div>
-            <p class="menu-desc">髪内部の水分階調を整える三相処理。仕上がりは艶ではなく、白の透明感。</p>
-            <span class="menu-dur">60 min</span>
-            <span class="menu-price"><span class="small">¥</span>9,900</span>
-          </article>
-
-          <article class="menu-row reveal">
-            <span class="menu-no">04</span>
-            <div class="menu-name">
-              <span class="en">Spa du Crâne</span>
-              <span class="ja">頭皮のスパ</span>
-            </div>
-            <p class="menu-desc">軟水・檜油・指の腹のみで行う、四十分の頭皮ほどき。眠りの深さを翌朝まで持ち越す。</p>
-            <span class="menu-dur">75 min</span>
-            <span class="menu-price"><span class="small">¥</span>14,300</span>
-          </article>
-
-          <article class="menu-row reveal">
-            <span class="menu-no">05</span>
-            <div class="menu-name">
-              <span class="en">Rituel d'Acier</span>
-              <span class="ja">鋼のメゾン施術</span>
-            </div>
-            <p class="menu-desc">カット＋カラー＋スパを一連の儀式として三時間で編む、メゾン署名の仕度。</p>
-            <span class="menu-dur">180 min</span>
-            <span class="menu-price"><span class="small">¥</span>38,500</span>
-          </article>
-
-          <article class="menu-row reveal">
-            <span class="menu-no">06</span>
-            <div class="menu-name">
-              <span class="en">Première Visite</span>
-              <span class="ja">初回の対話</span>
-            </div>
-            <p class="menu-desc">髪と暮らしを聴く四十五分。施術は次回より。初回はメゾンに白い時間を預けるためだけに。</p>
-            <span class="menu-dur">45 min</span>
-            <span class="menu-price"><span class="small">¥</span>0</span>
-          </article>
-
-        </div>
-
-        <p class="menu-note reveal">
-          ※ 表示はすべて税込／単独施術料金です。指名料 ¥1,650、ロング料金は肩下より別途。
-          メニューは予約時のカウンセリングで微調整いたします。
-        </p>
-      </section>
-    </div>
-  </div>
-
-  <!-- ───────── QUOTE ───────── -->
-  <div class="quote">
-    <blockquote class="reveal">
-      The maison does not promise change.<br>
-      It returns you to your own quiet.
-    </blockquote>
-    <p class="ja reveal">メゾンは変化を約束しない。あなた自身の静けさへ、戻すだけ。</p>
-    <p class="attr reveal">— Maître Y., founding stylist</p>
-  </div>
-
-  <!-- ───────── ATELIER ───────── -->
-  <section id="atelier" aria-label="アトリエ（店内）">
-    <div class="section-head">
-      <div class="left">
-        <span class="section-no">No. 03 — Atelier</span>
-        <h2>Six chairs, <span class="it">one</span><br>quiet hour.</h2>
+        <p class="right"><span class="ph">メゾンを支える、</span><span class="ph">四つの素地。</span></p>
       </div>
-      <div class="right">銀座の窓辺、六席ぶんの間。</div>
-    </div>
 
-    <p class="section-intro reveal">
-      銀座本店は、二階建ての小さなメゾン。六席のみ。喧騒から一段降りた天井高 3.2m の中で、
-      椅子・床・道具・窓のすべてが、白の階調のためだけに選ばれている。
-    </p>
+      <p class="section-intro reveal">メゾンは、特別な技術ではなく、当たり前のものの<wbr>選び方で<wbr>成り立っている。水・光・道具・所作。四つの素地を<wbr>整える<wbr>ところからしか、白の階調は<wbr>生まれない。</p>
 
-    <div class="atelier-stack">
-      <figure class="atelier-figure wide reveal">
-        <img
-          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80"
-          alt="白い大理石のカウンターと、北側採光の入る静かな店内"
-          loading="lazy"
-        />
-        <figcaption class="atelier-caption">
-          Salle Principale
-          <span class="ja">主室・北側採光</span>
-        </figcaption>
-      </figure>
+      <div class="philos-list">
+        <article class="philos-card reveal">
+          <div class="photo" style="--sat: 0.3"><img src="https://images.unsplash.com/photo-1632181856579-0ce256280b5f?auto=format&fit=crop&ar=3:4&q=75&w=800" srcset="https://images.unsplash.com/photo-1632181856579-0ce256280b5f?auto=format&fit=crop&ar=3:4&q=75&w=480 480w, https://images.unsplash.com/photo-1632181856579-0ce256280b5f?auto=format&fit=crop&ar=3:4&q=75&w=800 800w, https://images.unsplash.com/photo-1632181856579-0ce256280b5f?auto=format&fit=crop&ar=3:4&q=75&w=1200 1200w" sizes="(min-width: 1180px) 242px, (min-width: 1080px) 22vw, (min-width: 600px) 45vw, calc(100vw - 40px)" alt="白い卓に置かれた水のグラスと、水を透った光の影" loading="lazy" decoding="async"></div>
+          <div class="philos-label"><span class="roman">I &nbsp;Eau</span><span class="ja">水</span></div>
+          <p>軟水循環濾過と<wbr>適温の<wbr>二槽式<wbr>シャンプー台。髪が水を含む音まで<wbr>設計の一部として<wbr>整える。</p>
+        </article>
 
-      <figure class="atelier-figure tall reveal">
-        <img
-          src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=80"
-          alt="白い陶器に整然と並ぶ、銀色のはさみと櫛のマクロ"
-          loading="lazy"
-        />
-        <figcaption class="atelier-caption">
-          Outils d'Argent
-          <span class="ja">銀の道具立て</span>
-        </figcaption>
-      </figure>
+        <article class="philos-card reveal">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1760243790660-a7958d7843ee?auto=format&fit=crop&ar=3:4&q=75&w=800" srcset="https://images.unsplash.com/photo-1760243790660-a7958d7843ee?auto=format&fit=crop&ar=3:4&q=75&w=480 480w, https://images.unsplash.com/photo-1760243790660-a7958d7843ee?auto=format&fit=crop&ar=3:4&q=75&w=800 800w, https://images.unsplash.com/photo-1760243790660-a7958d7843ee?auto=format&fit=crop&ar=3:4&q=75&w=1200 1200w" sizes="(min-width: 1180px) 242px, (min-width: 1080px) 22vw, (min-width: 600px) 45vw, calc(100vw - 40px)" alt="白い薄布のカーテン越しに差し込む、午後のやわらかな光と木の影" loading="lazy" decoding="async"></div>
+          <div class="philos-label"><span class="roman">II &nbsp;Lumière</span><span class="ja">光</span></div>
+          <p>北側採光と<wbr>演色性 Ra 96 の灯。色の見極めを、銀座の<wbr>窓ごしの<wbr>自然光に<wbr>委ねる時間。</p>
+        </article>
 
-      <figure class="atelier-figure wide reveal">
-        <img
-          src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1400&q=80"
-          alt="床に敷かれた白い晒木綿と、淡い影が落ちる木の床"
-          loading="lazy"
-        />
-        <figcaption class="atelier-caption">
-          Plancher Vélin
-          <span class="ja">羊皮の床・檜と晒</span>
-        </figcaption>
-      </figure>
+        <article class="philos-card reveal">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&ar=3:4&crop=focalpoint&fp-x=0.735&fp-y=0.7&fp-z=2.6&q=75&w=800" srcset="https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&ar=3:4&crop=focalpoint&fp-x=0.735&fp-y=0.7&fp-z=2.6&q=75&w=480 480w, https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&ar=3:4&crop=focalpoint&fp-x=0.735&fp-y=0.7&fp-z=2.6&q=75&w=800 800w" sizes="(min-width: 1180px) 242px, (min-width: 1080px) 22vw, (min-width: 600px) 45vw, calc(100vw - 40px)" alt="手のひらに載せた、銀色のカット用のはさみ" loading="lazy" decoding="async"></div>
+          <div class="philos-label"><span class="roman">III &nbsp;Outils</span><span class="ja">道具</span></div>
+          <p>関の鋼を<wbr>打ち直した<wbr>専用鋏、檜の梳櫛、晒木綿の白布。一人一卓のための、固有の道具立て。</p>
+        </article>
 
-      <figure class="atelier-figure square reveal">
-        <img
-          src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=900&q=80"
-          alt="白い窓辺に立てかけられた、銀のはさみと折りたたまれた白布"
-          loading="lazy"
-        />
-        <figcaption class="atelier-caption">
-          Fenêtre Nord
-          <span class="ja">北窓</span>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ───────── ARTISANS ───────── -->
-  <div class="section-band">
-    <div class="inner">
-      <section id="artisans" aria-label="職人" style="padding:0">
-        <div class="section-head">
-          <div class="left">
-            <span class="section-no">No. 04 — Artisans</span>
-            <h2>Hands, <span class="it">not</span><br>faces.</h2>
-          </div>
-          <div class="right">姓のみ。顔の代わりに、手と道具を。</div>
-        </div>
-
-        <p class="section-intro reveal">
-          メゾンの職人は、姓のみで名乗ります。個人を売るのではなく、館の格を保つために。
-          ご指名は可能です。お電話で姓と入店年をお伝えください。
-        </p>
-
-        <div class="artisans-grid">
-
-          <article class="artisan reveal">
-            <div class="artisan-img">
-              <img
-                src="https://images.unsplash.com/photo-1559599101-f09722fb4948?auto=format&fit=crop&w=900&q=80"
-                alt="施術中、整えられた女性スタイリストの後ろ姿と白衣の肩のライン"
-                loading="lazy"
-              />
-            </div>
-            <div class="artisan-name">
-              <span class="surname">Yamashiro</span>
-              <span class="ja">山城</span>
-            </div>
-            <div class="artisan-meta">
-              <span class="role">Maître / 主宰</span>
-              <span>Since <span class="num">2007</span></span>
-              <span>Coupe &middot; Couleur</span>
-            </div>
-            <p>銀座の老舗サロンで十一年の修練ののち、二〇〇七年に MAISON IVOIRE を構える。白髪の階調設計を専らとする。</p>
-          </article>
-
-          <article class="artisan reveal">
-            <div class="artisan-img">
-              <img
-                src="https://images.unsplash.com/photo-1604881991720-f91add269bed?auto=format&fit=crop&w=900&q=80"
-                alt="銀色のはさみを握る、整えられた女性の手のマクロ"
-                loading="lazy"
-              />
-            </div>
-            <div class="artisan-name">
-              <span class="surname">Asakura</span>
-              <span class="ja">朝倉</span>
-            </div>
-            <div class="artisan-meta">
-              <span class="role">Première Coiffeuse</span>
-              <span>Since <span class="num">2014</span></span>
-              <span>Coupe &middot; Spa</span>
-            </div>
-            <p>京都の美容学校を経て、関西の老舗で六年。骨格に沿う乾かし方の指導者として、毎月の若手稽古を担う。</p>
-          </article>
-
-          <article class="artisan reveal">
-            <div class="artisan-img">
-              <img
-                src="https://images.unsplash.com/photo-1522337094846-8a818192de1f?auto=format&fit=crop&w=900&q=80"
-                alt="施術中の頭皮スパ、指の腹だけが触れる手元のマクロ"
-                loading="lazy"
-              />
-            </div>
-            <div class="artisan-name">
-              <span class="surname">Higuchi</span>
-              <span class="ja">樋口</span>
-            </div>
-            <div class="artisan-meta">
-              <span class="role">Coloriste / 染色師</span>
-              <span>Since <span class="num">2018</span></span>
-              <span>Couleur &middot; Soin</span>
-            </div>
-            <p>低アルカリ調剤と灰系トーンの設計を専門とする。北側採光下での色見立てを年二回、欧州の研修で更新する。</p>
-          </article>
-
-        </div>
-      </section>
-    </div>
-  </div>
-
-  <!-- ───────── JOURNAL ───────── -->
-  <section id="journal" aria-label="メゾン便り">
-    <div class="section-head">
-      <div class="left">
-        <span class="section-no">No. 05 — Journal</span>
-        <h2>Letters from <span class="it">the maison</span>.</h2>
+        <article class="philos-card reveal">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1734111719430-fe4a3973f8af?auto=format&fit=crop&ar=3:4&q=75&w=800" srcset="https://images.unsplash.com/photo-1734111719430-fe4a3973f8af?auto=format&fit=crop&ar=3:4&q=75&w=480 480w, https://images.unsplash.com/photo-1734111719430-fe4a3973f8af?auto=format&fit=crop&ar=3:4&q=75&w=800 800w, https://images.unsplash.com/photo-1734111719430-fe4a3973f8af?auto=format&fit=crop&ar=3:4&q=75&w=1200 1200w" sizes="(min-width: 1180px) 242px, (min-width: 1080px) 22vw, (min-width: 600px) 45vw, calc(100vw - 40px)" alt="長い髪をすくい、丸いブラシで伸ばす手元" loading="lazy" decoding="async"></div>
+          <div class="philos-label"><span class="roman">IV &nbsp;Geste</span><span class="ja">所作</span></div>
+          <p>触れ方、歩幅、声の高さ。技術と<wbr>同じ重さで、銀座メゾンの<wbr>所作を<wbr>稽古する。</p>
+        </article>
       </div>
-      <div class="right">髪と季節と、道具のはなし。</div>
+    </section>
+
+    <!-- ───────── MENU ───────── -->
+    <section class="band" id="menu" aria-label="メニュー">
+      <div class="section-head">
+        <div class="left">
+          <span class="section-no">No. 02 — Menu</span>
+          <h2>Hair, scalp <span class="it">&amp;</span><br>the maison ritual.</h2>
+        </div>
+        <p class="right"><span class="ph">髪のための、</span><span class="ph">六つの仕度。</span></p>
+      </div>
+
+      <p class="section-intro reveal">すべてのメニューは、所要時間と工程を<wbr>明示しています。価格は<span class="ph">税込・初回再訪同額。</span>指名料は別途、追加施術は<wbr>カウンセリングののち、希望時のみ<wbr>ご案内いたします。</p>
+
+      <div class="menu-list reveal">
+        <span class="menu-frame" aria-hidden="true"></span>
+
+        <article class="menu-row">
+          <span class="menu-no">01</span>
+          <div class="menu-name"><span class="en">Coupe Ivoire</span><span class="ja">象牙のカット</span></div>
+          <p class="menu-desc">骨格と髪質の診立て、北側採光下での<wbr>乾燥仕上げまで。基準となる一回。</p>
+          <span class="menu-dur">90 min</span>
+          <span class="menu-price"><span class="small">¥</span>13,200</span>
+        </article>
+
+        <article class="menu-row">
+          <span class="menu-no">02</span>
+          <div class="menu-name"><span class="en">Couleur Vélin</span><span class="ja">羊皮紙のカラー</span></div>
+          <p class="menu-desc">低アルカリ調剤＋<wbr>トリートメント<wbr>同時施術。白髪の境目を<wbr>象牙色の階調に<wbr>編み直す。</p>
+          <span class="menu-dur">150 min</span>
+          <span class="menu-price"><span class="small">¥</span>22,000</span>
+        </article>
+
+        <article class="menu-row">
+          <span class="menu-no">03</span>
+          <div class="menu-name"><span class="en">Soin Marbre</span><span class="ja">大理石のトリートメント</span></div>
+          <p class="menu-desc">髪内部の水分階調を<wbr>整える三相処理。仕上がりは<wbr>艶ではなく、白の透明感。</p>
+          <span class="menu-dur">60 min</span>
+          <span class="menu-price"><span class="small">¥</span>9,900</span>
+        </article>
+
+        <article class="menu-row">
+          <span class="menu-no">04</span>
+          <div class="menu-name"><span class="en">Spa du Crâne</span><span class="ja">頭皮のスパ</span></div>
+          <p class="menu-desc">軟水・檜油・指の腹だけの<wbr>頭皮ほどき。眠りの深さを<wbr>翌朝まで<wbr>持ち越す。</p>
+          <span class="menu-dur">75 min</span>
+          <span class="menu-price"><span class="small">¥</span>14,300</span>
+        </article>
+
+        <article class="menu-row">
+          <span class="menu-no">05</span>
+          <div class="menu-name"><span class="en">Rituel d’Acier</span><span class="ja">鋼のメゾン施術</span></div>
+          <p class="menu-desc">カット＋カラー＋スパを<wbr>一連の儀式として<wbr>三時間で編む、メゾン署名の仕度。</p>
+          <span class="menu-dur">180 min</span>
+          <span class="menu-price"><span class="small">¥</span>38,500</span>
+        </article>
+
+        <article class="menu-row">
+          <span class="menu-no">06</span>
+          <div class="menu-name"><span class="en">Première Visite</span><span class="ja">初回の対話</span></div>
+          <p class="menu-desc">髪と暮らしを聴く<wbr>四十五分。施術は次回より。初回はメゾンに<wbr>白い時間を<wbr>預けるためだけに。</p>
+          <span class="menu-dur">45 min</span>
+          <span class="menu-price"><span class="small">¥</span>0</span>
+        </article>
+      </div>
+
+      <p class="menu-note reveal">※表示はすべて<wbr>税込／単独施術料金です。指名料 ¥1,650、ロング料金は<wbr>肩下より別途。メニューは<wbr>予約時の<wbr>カウンセリングで<wbr>微調整いたします。</p>
+    </section>
+
+    <!-- ───────── QUOTE ───────── -->
+    <div class="quote">
+      <blockquote class="reveal">The maison does not promise change.<br>It returns you to your own quiet.</blockquote>
+      <p class="ja reveal"><span class="ph">メゾンは変化を約束しない。</span><span class="ph">あなた自身の静けさへ、</span><span class="ph">戻すだけ。</span></p>
+      <p class="attr reveal">— Maître Y., founding stylist</p>
     </div>
 
-    <div class="journal-list">
-
-      <article class="journal-item reveal">
-        <time class="journal-date" datetime="2026-05-12">12 / 05 / 2026</time>
-        <div class="journal-body">
-          <h3>On the colour of ivory in May.</h3>
-          <p class="ja">五月の象牙色について。</p>
-          <p>梅雨入り前の北側採光は、年で最も澄む。今月のカラー調剤は、灰を一段だけ抜き、象牙を半段だけ深める設計で。</p>
+    <!-- ───────── ATELIER ───────── -->
+    <section id="atelier" aria-label="アトリエ（店内）">
+      <div class="section-head">
+        <div class="left">
+          <span class="section-no">No. 03 — Atelier</span>
+          <h2>Six chairs, <span class="it">one</span><br>quiet hour.</h2>
         </div>
-        <span class="journal-tag">Couleur</span>
-      </article>
+        <p class="right"><span class="ph">銀座の窓辺、</span><span class="ph">六席ぶんの間。</span></p>
+      </div>
 
-      <article class="journal-item reveal">
-        <time class="journal-date" datetime="2026-04-03">03 / 04 / 2026</time>
-        <div class="journal-body">
-          <h3>The seki blade, re-tempered.</h3>
-          <p class="ja">関の鋼を、打ち直す。</p>
-          <p>当メゾンの鋏は、年一度、関の刀匠のもとで研ぎ直しと打ち直しを行う。職人の手の重みを、刃の角度に翻訳する作業。</p>
+      <p class="section-intro reveal">銀座本店は、ビル二階の<wbr>小さなメゾン。六席のみ。喧騒から<wbr>一段降りた<wbr>天井高&nbsp;3.2m&nbsp;の中で、椅子・床・道具・窓のすべてが、白の階調のためだけに<wbr>選ばれている。</p>
+
+      <div class="atelier-stack">
+        <figure class="atelier-figure wide reveal">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1781450090585-1a511b7066d9?auto=format&fit=crop&ar=16:9&q=75&w=800" srcset="https://images.unsplash.com/photo-1781450090585-1a511b7066d9?auto=format&fit=crop&ar=16:9&q=75&w=480 480w, https://images.unsplash.com/photo-1781450090585-1a511b7066d9?auto=format&fit=crop&ar=16:9&q=75&w=800 800w, https://images.unsplash.com/photo-1781450090585-1a511b7066d9?auto=format&fit=crop&ar=16:9&q=75&w=1200 1200w, https://images.unsplash.com/photo-1781450090585-1a511b7066d9?auto=format&fit=crop&ar=16:9&q=75&w=1800 1800w" sizes="(min-width: 1180px) 1084px, 92vw" alt="鏡の前に白い椅子が並ぶ、静かな店内" loading="lazy" decoding="async"></div>
+          <figcaption class="atelier-caption">Salle Principale<span class="ja">主室・北側採光</span></figcaption>
+        </figure>
+
+        <figure class="atelier-figure tall reveal">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1715220210514-5b52d4893f65?auto=format&fit=crop&ar=3:4&q=75&w=800" srcset="https://images.unsplash.com/photo-1715220210514-5b52d4893f65?auto=format&fit=crop&ar=3:4&q=75&w=480 480w, https://images.unsplash.com/photo-1715220210514-5b52d4893f65?auto=format&fit=crop&ar=3:4&q=75&w=800 800w, https://images.unsplash.com/photo-1715220210514-5b52d4893f65?auto=format&fit=crop&ar=3:4&q=75&w=1200 1200w" sizes="(min-width: 620px) 560px, 92vw" alt="淡い灰色の卓に並ぶ、銀色のはさみと毛束の色見本" loading="lazy" decoding="async"></div>
+          <figcaption class="atelier-caption">Outils d’Argent<span class="ja">銀の道具立て</span></figcaption>
+        </figure>
+
+        <figure class="atelier-figure wide reveal">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1639690237392-b6f94aa1a2c3?auto=format&fit=crop&ar=16:9&q=75&w=800" srcset="https://images.unsplash.com/photo-1639690237392-b6f94aa1a2c3?auto=format&fit=crop&ar=16:9&q=75&w=480 480w, https://images.unsplash.com/photo-1639690237392-b6f94aa1a2c3?auto=format&fit=crop&ar=16:9&q=75&w=800 800w, https://images.unsplash.com/photo-1639690237392-b6f94aa1a2c3?auto=format&fit=crop&ar=16:9&q=75&w=1200 1200w, https://images.unsplash.com/photo-1639690237392-b6f94aa1a2c3?auto=format&fit=crop&ar=16:9&q=75&w=1800 1800w" sizes="(min-width: 1180px) 1084px, 92vw" alt="木の板に広げた白い布と、窓から落ちる縞の影" loading="lazy" decoding="async"></div>
+          <figcaption class="atelier-caption">Plancher Vélin<span class="ja">羊皮の床・檜と晒</span></figcaption>
+        </figure>
+
+        <figure class="atelier-figure square reveal">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1530914507926-36d0f98a9f1f?auto=format&fit=crop&ar=1:1&q=75&w=800" srcset="https://images.unsplash.com/photo-1530914507926-36d0f98a9f1f?auto=format&fit=crop&ar=1:1&q=75&w=480 480w, https://images.unsplash.com/photo-1530914507926-36d0f98a9f1f?auto=format&fit=crop&ar=1:1&q=75&w=800 800w, https://images.unsplash.com/photo-1530914507926-36d0f98a9f1f?auto=format&fit=crop&ar=1:1&q=75&w=1200 1200w" sizes="(min-width: 580px) 520px, 92vw" alt="白い薄布のカーテンを引いた窓と、籐の椅子の背" loading="lazy" decoding="async"></div>
+          <figcaption class="atelier-caption">Fenêtre Nord<span class="ja">北窓</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ───────── ARTISANS ───────── -->
+    <section class="band" id="artisans" aria-label="職人">
+      <div class="section-head">
+        <div class="left">
+          <span class="section-no">No. 04 — Artisans</span>
+          <h2>Hands, <span class="it">not</span><br>faces.</h2>
         </div>
-        <span class="journal-tag">Outils</span>
-      </article>
+        <p class="right"><span class="ph">姓のみ。</span><span class="ph">顔の代わりに、</span><span class="ph">手と道具を。</span></p>
+      </div>
 
-      <article class="journal-item reveal">
-        <time class="journal-date" datetime="2026-02-21">21 / 02 / 2026</time>
-        <div class="journal-body">
-          <h3>Water, before light.</h3>
-          <p class="ja">光より、まず水を。</p>
-          <p>銀座本店の軟水器を更新。シャンプー時の音がひとつ低くなり、髪の含水が均される。光より先に、水のことを。</p>
-        </div>
-        <span class="journal-tag">Eau</span>
-      </article>
+      <p class="section-intro reveal">メゾンの職人は、姓のみで<wbr>名乗ります。個人を<wbr>売るのではなく、館の格を保つために。ご指名は可能です。お電話で<wbr>姓と入店年を<wbr>お伝えください。</p>
 
-    </div>
-  </section>
-
-  <!-- ───────── ACCESS / RESERVATION ───────── -->
-  <div class="section-band">
-    <div class="inner">
-      <section id="access" aria-label="アクセス・ご予約" style="padding:0">
-        <div class="section-head">
-          <div class="left">
-            <span class="section-no">No. 06 — Access</span>
-            <h2>Ginza Hommura, <span class="it">quietly.</span></h2>
+      <div class="artisans-grid">
+        <article class="artisan reveal">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&ar=4:5&crop=focalpoint&fp-x=0.4155&fp-y=0.6&fp-z=2.4&q=75&w=800" srcset="https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&ar=4:5&crop=focalpoint&fp-x=0.4155&fp-y=0.6&fp-z=2.4&q=75&w=480 480w, https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&ar=4:5&crop=focalpoint&fp-x=0.4155&fp-y=0.6&fp-z=2.4&q=75&w=800 800w" sizes="(min-width: 1180px) 324px, (min-width: 720px) 29vw, calc(100vw - 40px)" alt="白い壁の前で、はさみを持つ手" loading="lazy" decoding="async"></div>
+          <div class="artisan-name"><span class="surname">Yamashiro</span><span class="ja">山城</span></div>
+          <div class="artisan-meta">
+            <span>Maître / 主宰</span>
+            <span>Since <span class="num">2007</span></span>
+            <span>Coupe &middot; Couleur</span>
           </div>
-          <div class="right">銀座本店・完全予約制</div>
+          <p>銀座の<wbr>老舗サロンで<wbr>十一年の<wbr>修練ののち、二〇〇七年に MAISON IVOIRE を<wbr>構える。白髪の階調設計を<wbr>専らとする。</p>
+        </article>
+
+        <article class="artisan reveal">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&ar=4:5&crop=focalpoint&fp-x=0.886&fp-y=0.61&fp-z=2.4&q=75&w=800" srcset="https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&ar=4:5&crop=focalpoint&fp-x=0.886&fp-y=0.61&fp-z=2.4&q=75&w=480 480w, https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&ar=4:5&crop=focalpoint&fp-x=0.886&fp-y=0.61&fp-z=2.4&q=75&w=800 800w" sizes="(min-width: 1180px) 324px, (min-width: 720px) 29vw, calc(100vw - 40px)" alt="白い壁の前で、木のブラシを掲げる手" loading="lazy" decoding="async"></div>
+          <div class="artisan-name"><span class="surname">Asakura</span><span class="ja">朝倉</span></div>
+          <div class="artisan-meta">
+            <span>Première Coiffeuse</span>
+            <span>Since <span class="num">2014</span></span>
+            <span>Coupe &middot; Spa</span>
+          </div>
+          <p>京都の美容学校を経て、関西の老舗で六年。骨格に沿う<wbr>乾かし方の<wbr>指導者として、毎月の若手稽古を<wbr>担う。</p>
+        </article>
+
+        <article class="artisan reveal">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&ar=4:5&crop=focalpoint&fp-x=0.531&fp-y=0.588&fp-z=2.4&q=75&w=800" srcset="https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&ar=4:5&crop=focalpoint&fp-x=0.531&fp-y=0.588&fp-z=2.4&q=75&w=480 480w, https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&ar=4:5&crop=focalpoint&fp-x=0.531&fp-y=0.588&fp-z=2.4&q=75&w=800 800w" sizes="(min-width: 1180px) 324px, (min-width: 720px) 29vw, calc(100vw - 40px)" alt="白い壁の前で、カラー用の刷毛と小さな泡立て器を持つ手" loading="lazy" decoding="async"></div>
+          <div class="artisan-name"><span class="surname">Higuchi</span><span class="ja">樋口</span></div>
+          <div class="artisan-meta">
+            <span>Coloriste / 染色師</span>
+            <span>Since <span class="num">2018</span></span>
+            <span>Couleur &middot; Soin</span>
+          </div>
+          <p>低アルカリ調剤と<wbr>灰系トーンの設計を<wbr>専門とする。北側採光下での<wbr>色見立てを<wbr>年二回、欧州の研修で<wbr>更新する。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────── JOURNAL ───────── -->
+    <section id="journal" aria-label="メゾン便り">
+      <div class="section-head">
+        <div class="left">
+          <span class="section-no">No. 05 — Journal</span>
+          <h2>Letters from <span class="it">the maison</span>.</h2>
+        </div>
+        <p class="right"><span class="ph">髪と季節と、</span><span class="ph">道具のはなし。</span></p>
+      </div>
+
+      <div class="journal-list">
+        <article class="journal-item reveal">
+          <time class="journal-date" datetime="2026-05-12">12 mai 2026</time>
+          <div class="journal-body">
+            <h3>On the colour of ivory in May.</h3>
+            <p class="ja">五月の象牙色について。</p>
+            <p>梅雨入り前の<wbr>北側採光は、一年で<wbr>最も澄む。今月の<wbr>カラー調剤は、灰を<wbr>一段だけ抜き、象牙を<wbr>半段だけ<wbr>深める設計で。</p>
+          </div>
+          <span class="journal-tag">Couleur</span>
+        </article>
+
+        <article class="journal-item reveal">
+          <time class="journal-date" datetime="2026-04-03">3 avril 2026</time>
+          <div class="journal-body">
+            <h3>The seki blade, re-tempered.</h3>
+            <p class="ja">関の鋼を、打ち直す。</p>
+            <p>当メゾンの鋏は、年に一度、関の刀匠のもとで<wbr>研ぎ直し、打ち直す。職人の<wbr>手の重みを、刃の角度に<wbr>翻訳する作業。</p>
+          </div>
+          <span class="journal-tag">Outils</span>
+        </article>
+
+        <article class="journal-item reveal">
+          <time class="journal-date" datetime="2026-02-21">21 février 2026</time>
+          <div class="journal-body">
+            <h3>Water, before light.</h3>
+            <p class="ja">光より、まず水を。</p>
+            <p>銀座本店の<wbr>軟水器を更新。シャンプー時の音が<wbr>ひとつ低くなり、髪の含水が<wbr>均される。光より先に、水のことを。</p>
+          </div>
+          <span class="journal-tag">Eau</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────── ACCESS / RESERVATION ───────── -->
+    <section class="band" id="access" aria-label="アクセス・ご予約">
+      <div class="section-head">
+        <div class="left">
+          <span class="section-no">No. 06 — Access</span>
+          <h2>Ginza Hommura, <span class="it">quietly.</span></h2>
+        </div>
+        <p class="right">銀座本店・完全予約制</p>
+      </div>
+
+      <div class="access-grid">
+        <div class="access-block reveal">
+          <h3>Maison<span class="ja">銀座本店</span></h3>
+          <dl class="access-dl">
+            <dt>Address</dt>
+            <dd>東京都中央区銀座 <span class="num">4-12-7</span><br>銀座本邨ビル <span class="num">2F</span><span class="sub">〒<span class="num">104-0061</span></span></dd>
+            <dt>Access</dt>
+            <dd>東京メトロ銀座駅 <span class="num">A12</span> 出口より<span class="ph">徒歩 <span class="num">4</span> 分</span><span class="sub">都営浅草線東銀座駅 <span class="num">A7</span> 出口より<span class="ph">徒歩 <span class="num">3</span> 分</span></span></dd>
+            <dt>Hours</dt>
+            <dd><span class="num">10:00 – 20:00</span><span class="sub">最終受付は施術内容により異なります</span></dd>
+            <dt>Closed</dt>
+            <dd>火曜日・第三月曜日<span class="sub">年末年始・夏季休館は別途お知らせ</span></dd>
+          </dl>
         </div>
 
-        <div class="access-grid">
-
-          <div class="access-block reveal">
-            <h3>
-              Maison
-              <span class="ja">銀座本店</span>
-            </h3>
-            <dl class="access-dl">
-              <dt>Address</dt>
-              <dd>
-                東京都中央区銀座 <span class="num">4-12-7</span><br>
-                銀座本邨ビル <span class="num">2F</span>
-                <span class="sub">〒<span class="num">104-0061</span></span>
-              </dd>
-              <dt>Access</dt>
-              <dd>
-                東京メトロ銀座駅 A<span class="num">12</span> 出口より<br>徒歩 <span class="num">4</span> 分<br>
-                <span class="sub">都営浅草線東銀座駅 A<span class="num">7</span> 出口より徒歩 <span class="num">3</span> 分</span>
-              </dd>
-              <dt>Hours</dt>
-              <dd>
-                <span class="num">10:00 — 20:00</span>
-                <span class="sub">最終受付は施術内容により異なります</span>
-              </dd>
-              <dt>Closed</dt>
-              <dd>
-                火曜日・第三月曜日
-                <span class="sub">年末年始・夏季休館は別途お知らせ</span>
-              </dd>
-            </dl>
+        <div class="reserve-card" id="reservation">
+          <div class="tel-line">
+            <span class="label">Reservation by Telephone</span>
+            <a class="tel" href="tel:+81300000000">+81&nbsp;3&nbsp;0000&nbsp;0000</a>
+            <span class="tel-hours">受付 <span class="num">10:00 – 19:30</span>　完全予約制</span>
           </div>
-
-          <div class="reserve-card reveal">
-            <div class="tel-line">
-              <span class="label">Reservation by Telephone</span>
-              <a class="tel" href="tel:+81-3-5544-0000">+81&nbsp;3&nbsp;5544&nbsp;0000</a>
-              <span class="tel-hours">受付 <span class="num" style="font-family:inherit">10:00 – 19:30</span>　完全予約制</span>
-            </div>
-
-            <ul>
-              <li>初回ご来訪の方は、まず四十五分の対話のお時間を頂戴いたします。</li>
-              <li>ご指名・ご希望の施術・所要時間の上限を、お電話にて伺います。</li>
-              <li>当日のキャンセルは、メゾンの調整のため承りかねます。</li>
-            </ul>
-
-            <a class="mail" href="mailto:reservation@maison-ivoire.tokyo">reservation@maison-ivoire.tokyo</a>
-          </div>
-
+          <ul>
+            <li>初回ご来訪の方は、まず四十五分の<wbr>対話のお時間を<wbr>頂戴いたします。</li>
+            <li>ご指名・ご希望の施術・所要時間の上限を、お電話にて<wbr>伺います。</li>
+            <li>当日のキャンセルは、メゾンの調整のため<wbr>承りかねます。</li>
+          </ul>
+          <a class="mail" href="mailto:reservation@maison-ivoire.example">reservation@maison-ivoire.example</a>
         </div>
-      </section>
-    </div>
-  </div>
+      </div>
+    </section>
+
+  </main>
 
   <!-- ───────── FOOTER ───────── -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
         <p class="name">MAISON&nbsp;IVOIRE</p>
-        <p>白の彩度の支配だけで上質を成立させる、銀座のヘア中心トータル美容メゾン。二〇〇七年創業。</p>
+        <p>白の彩度の支配だけで<wbr>上質を<wbr>成立させる、銀座の<wbr>ヘア中心<wbr>トータル美容メゾン。二〇〇七年創業。</p>
       </div>
       <div class="footer-col">
         <h4>Maison</h4>
@@ -1520,34 +1193,54 @@
         <ul>
           <li><a href="#journal">Journal</a></li>
           <li><a href="#access">Access</a></li>
-          <li><a href="tel:+81-3-5544-0000">+81&nbsp;3&nbsp;5544&nbsp;0000</a></li>
-          <li><a href="mailto:reservation@maison-ivoire.tokyo">reservation@maison-ivoire.tokyo</a></li>
+          <li><a href="tel:+81300000000">+81&nbsp;3&nbsp;0000&nbsp;0000</a></li>
+          <li><a href="mailto:reservation@maison-ivoire.example">reservation@maison-ivoire.example</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-base">
       <span>© <span class="num">2026</span> &nbsp;Maison Ivoire, Ginza</span>
-      <span>Design study by torifo · beauty-salon / ivoire</span>
+      <span><span class="ph">Design study by torifo ·&nbsp;</span><span class="ph">beauty-salon / ivoire</span></span>
     </div>
   </footer>
 
   <script>
-    (function () {
-      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var targets = document.querySelectorAll('.reveal');
-      if (reduced || !('IntersectionObserver' in window)) {
-        targets.forEach(function (el) { el.classList.add('is-visible'); });
-        return;
+    (() => {
+      const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+      /* メニュー：外を押す・Esc で閉じるのはブラウザ。行き先を選んだときと、横に並ぶ幅になったときだけ閉じる */
+      const menu = document.getElementById('site-menu');
+      const close = () => { if (menu.matches(':popover-open')) menu.hidePopover(); };
+      menu.addEventListener('click', (e) => { if (e.target.closest('a')) close(); });
+      matchMedia('(min-width: 1100px)').addEventListener('change', close);
+
+      /* 料金：いま見ている行へ枠がすべって移り、着くときに少し縮む（UI Moments「Plan Picker」の動きを、縦の一覧に移したもの） */
+      const list = document.querySelector('.menu-list');
+      const frame = list.querySelector('.menu-frame');
+      const rows = [...list.querySelectorAll('.menu-row')];
+      let now = 0;
+      const look = (row) => {
+        const i = rows.indexOf(row);
+        if (i < 0 || i === now) return;
+        now = i;
+        frame.style.setProperty('--row', i);
+        if (!still.matches) frame.animate({ scale: ['1 1', '0.985 1.04', '1 1'] }, { duration: 350, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+      };
+      list.addEventListener('pointerover', (e) => look(e.target.closest('.menu-row')));
+      /* 指で見る画面では、画面の中ほどに来た行を「いま見ている行」にする */
+      if (matchMedia('(hover: none)').matches) {
+        const eye = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) look(e.target); }), { rootMargin: '-45% 0px -55% 0px' });
+        rows.forEach((row) => eye.observe(row));
       }
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            io.unobserve(entry.target);
-          }
-        });
-      }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
-      targets.forEach(function (el) { io.observe(el); });
+
+      /* 頁の現れ：上の余白を大きく取り、速く流して通り過ぎた所も必ず出す */
+      if (!still.matches) {
+        document.documentElement.classList.add('js');
+        const io = new IntersectionObserver((es) => es.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+        }), { rootMargin: '100000px 0px -8% 0px' });
+        document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+      }
     })();
   </script>
 </body>
