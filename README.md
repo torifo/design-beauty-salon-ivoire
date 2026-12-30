@@ -62,9 +62,17 @@ beauty-salon シリーズの `ivoire` ペルソナ（銀座白基調メゾン）
 - **Live**: <https://design.beauty-salon-ivoire.riumu.net/>
 - **Repo**: <https://github.com/torifo/design-beauty-salon-ivoire>
 
-## License
+## ライセンス
 
-架空のブランド／デザイン学習用途のみ。Unsplash 画像は各撮影者の Unsplash License に従う。
+架空のブランドで、デザインの学習のために作ったものです。
+
+© 2026 torifo. All rights reserved.
+
+無断での利用・改変・再配布はできません。
+
+同梱の `SKILL.md` を手元のエージェントに読ませて、デザインの参考にすることはできます。
+
+写真は Unsplash のもので、[Unsplash License](https://unsplash.com/license) に従います。
 
 — *2026, by torifo*
 
